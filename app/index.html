@@ -1073,10 +1073,13 @@
         <h2 class="sec">4 — شیشہ چنیں</h2>
         <div class="card rise">
           <div class="d3-glass-row" id="d3Glass">
-            <button type="button" class="d3-glass-btn" data-glass="clear" aria-pressed="true"><span class="gdot" style="background:linear-gradient(145deg,#dff2f7,#a8cdd9)"></span>صاف شیشہ</button>
-            <button type="button" class="d3-glass-btn" data-glass="tinted" aria-pressed="false"><span class="gdot" style="background:linear-gradient(145deg,#5d7278,#33474d)"></span>ٹنٹڈ</button>
+            <button type="button" class="d3-glass-btn" data-glass="clear" aria-pressed="true"><span class="gdot" style="background:linear-gradient(145deg,#ffffff,#dff2f7 55%,#a8cdd9)"></span>صاف شیشہ</button>
+            <button type="button" class="d3-glass-btn" data-glass="tinted" aria-pressed="false"><span class="gdot" style="background:linear-gradient(145deg,#a67448,#5c3a20)"></span>براؤن ٹنٹڈ</button>
+            <button type="button" class="d3-glass-btn" data-glass="grey" aria-pressed="false"><span class="gdot" style="background:linear-gradient(145deg,#aeb6bc,#5f686e)"></span>گرے</button>
+            <button type="button" class="d3-glass-btn" data-glass="green" aria-pressed="false"><span class="gdot" style="background:linear-gradient(145deg,#9cc8a4,#3f7d55)"></span>گرین</button>
+            <button type="button" class="d3-glass-btn" data-glass="blue" aria-pressed="false"><span class="gdot" style="background:linear-gradient(145deg,#a9d2f0,#3d6fa8)"></span>بلو</button>
+            <button type="button" class="d3-glass-btn" data-glass="frosted" aria-pressed="false"><span class="gdot" style="background:linear-gradient(145deg,#ffffff,#dfe8e8)"></span>وائٹ (فراسٹڈ)</button>
             <button type="button" class="d3-glass-btn" data-glass="reflective" aria-pressed="false"><span class="gdot" style="background:linear-gradient(145deg,#eaf6ff,#7fb2d9 55%,#3d6f9e)"></span>ریفلیکٹو</button>
-            <button type="button" class="d3-glass-btn" data-glass="frosted" aria-pressed="false"><span class="gdot" style="background:linear-gradient(145deg,#ffffff,#dfe8e8)"></span>فراسٹڈ</button>
           </div>
 
           <div class="d3-summary" id="d3Summary"></div>
@@ -2565,10 +2568,13 @@
           dull:      { ur: 'ڈل سلور', en: 'Dull Silver', rgb: [178, 182, 184], kind: 'metal', sheen: 0.16 }
         };
         var GLASS = {
-          clear:      { ur: 'صاف شیشہ', en: 'Clear', fill: 'rgba(168,205,220,0.34)', streak: 0.34 },
-          tinted:     { ur: 'ٹنٹڈ شیشہ', en: 'Tinted', fill: 'rgba(52,74,80,0.64)', streak: 0.22 },
-          reflective: { ur: 'ریفلیکٹو شیشہ', en: 'Reflective', fill: 'rgba(106,158,200,0.90)', streak: 0.55 },
-          frosted:    { ur: 'فراسٹڈ شیشہ', en: 'Frosted', fill: 'rgba(233,241,241,0.94)', streak: 0.12 }
+          clear:      { ur: 'صاف شیشہ', en: 'Clear', streak: 0.62, stops: [[0, 'rgba(226,244,248,0.30)'], [0.40, 'rgba(190,222,232,0.10)'], [0.72, 'rgba(160,200,212,0.15)'], [1, 'rgba(120,165,178,0.24)']] },
+          tinted:     { ur: 'براؤن ٹنٹڈ شیشہ', en: 'Brown Tinted', streak: 0.24, streakRgb: '255,238,214', stops: [[0, 'rgba(166,116,72,0.72)'], [0.45, 'rgba(112,72,42,0.80)'], [1, 'rgba(68,42,24,0.88)']] },
+          grey:       { ur: 'گرے شیشہ', en: 'Grey', streak: 0.28, stops: [[0, 'rgba(156,164,170,0.62)'], [0.45, 'rgba(106,114,120,0.72)'], [1, 'rgba(68,76,82,0.82)']] },
+          green:      { ur: 'گرین شیشہ', en: 'Green', streak: 0.30, stops: [[0, 'rgba(146,196,156,0.56)'], [0.45, 'rgba(86,152,106,0.67)'], [1, 'rgba(46,104,68,0.78)']] },
+          blue:       { ur: 'بلو شیشہ', en: 'Blue', streak: 0.34, stops: [[0, 'rgba(154,204,238,0.56)'], [0.45, 'rgba(94,154,208,0.67)'], [1, 'rgba(52,102,164,0.78)']] },
+          frosted:    { ur: 'وائٹ شیشہ (فراسٹڈ)', en: 'White Frosted', streak: 0.10, stops: [[0, 'rgba(255,255,255,0.97)'], [0.55, 'rgba(232,240,240,0.96)'], [1, 'rgba(202,216,216,0.97)']] },
+          reflective: { ur: 'ریفلیکٹو شیشہ', en: 'Reflective', streak: 0.50, stops: [[0, 'rgba(226,243,253,0.97)'], [0.35, 'rgba(142,192,228,0.97)'], [0.68, 'rgba(84,140,190,0.98)'], [1, 'rgba(50,96,146,0.98)']] }
         };
         var state = { model: 'sliding2', color: 'champagne', woodShade: 'wood9161', glass: 'clear', yaw: 24, yawTarget: 24, pitch: 13, open: 0, openTarget: 0 };
         var lastDefIn = { w: 48, h: 48 };
@@ -2598,79 +2604,116 @@
 
         /* ----- scene construction (units: feet, x right, y up, z toward viewer) ----- */
         var faces = [];
-        function quad(p, n, fill, stroke, bias, always) {
-          faces.push({ p: p, n: n, fill: fill, stroke: stroke || null, bias: bias || 0, always: !!always });
+        function quad(p, n, fill, stroke, bias, always, fx) {
+          faces.push({ p: p, n: n, fill: fill, stroke: stroke || null, bias: bias || 0, always: !!always, fx: fx || null });
+        }
+        /* key light: upper-left, in front — every face is shaded from its normal */
+        var LIGHT = [-0.38, 0.62, 0.69];
+        function lightFactor(n) {
+          var d = n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2];
+          return clamp(0.40 + 0.85 * d, 0.34, 1.20);
+        }
+        function shadeMix(rgb, f, white) {
+          function ch(v) { return clamp(Math.round(v * f + (255 - v * f) * (white || 0)), 0, 255); }
+          return 'rgb(' + ch(rgb[0]) + ',' + ch(rgb[1]) + ',' + ch(rgb[2]) + ')';
+        }
+        function rnd(seed) { var x = Math.sin(seed * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+        /* plaster grain, tiled over the wall in screen space */
+        var noisePattern = null;
+        function getNoise() {
+          if (noisePattern) return noisePattern;
+          var c = document.createElement('canvas'); c.width = 160; c.height = 160;
+          var g = c.getContext('2d'), i;
+          for (i = 0; i < 3200; i++) {
+            var a = 0.04 + rnd(i * 1.3) * 0.10;
+            g.fillStyle = i % 2 ? 'rgba(96,80,58,' + a + ')' : 'rgba(255,252,244,' + a + ')';
+            g.fillRect(rnd(i * 2.7) * 160, rnd(i * 3.9) * 160, 1.4, 1.4);
+          }
+          noisePattern = ctx.createPattern(c, 'repeat');
+          return noisePattern;
         }
         function xfPt(xf, x, y, z) { return xf ? xf(x, y, z) : [x, y, z]; }
         function xfN(nxf, n) { return nxf ? nxf(n) : n; }
 
-        /* current frame finish, set in buildScene — drives wood grain / metal sheen on front faces */
+        /* current frame finish, set in buildScene — drives wood grain on front faces */
         var frameRgb = null, frameFinish = null;
         function rgba(rgb, f, a) {
           return 'rgba(' + clamp(Math.round(rgb[0] * f), 0, 255) + ',' +
             clamp(Math.round(rgb[1] * f), 0, 255) + ',' +
             clamp(Math.round(rgb[2] * f), 0, 255) + ',' + a + ')';
         }
-        function frontDetail(x, y, w, h, z1, rgb, xf, nxf) {
-          if (!frameFinish || rgb !== frameRgb) return;
-          function P(px, py) { return xfPt(xf, px, py, z1); }
+        /* wavy wood-grain lines running along the member, plus a knot on wide panels */
+        function woodGrain(x, y, w, h, z1, rgb, xf, nxf, vertical) {
           var n = xfN(nxf, [0, 0, 1]);
-          var vertical = h >= w, i, t, s;
-          if (frameFinish.kind === 'wood') {
-            var fracs = [0.20, 0.47, 0.74], alphas = [1, 0.55, 0.8];
-            for (i = 0; i < fracs.length; i++) {
-              t = fracs[i];
-              var fill = rgba(rgb, 0.52, (frameFinish.grain || 0.2) * alphas[i]);
+          function P(px, py) { return xfPt(xf, px, py, z1); }
+          var grain = (frameFinish && frameFinish.grain) || 0.2;
+          var seed = x * 13.7 + y * 7.3 + w * 3.1 + h * 5.9;
+          var lines = 7, i, seg, t, wid, alpha, dark, wig, wig2;
+          for (i = 0; i < lines; i++) {
+            t = 0.07 + 0.86 * (i + 0.25 + rnd(seed + i) * 0.5) / lines;
+            wid = 0.035 + rnd(seed + i * 3) * 0.075;
+            dark = i % 3 !== 1;
+            alpha = grain * (dark ? 0.55 + rnd(seed + i * 5) * 0.55 : 0.4);
+            var fill = dark ? rgba(rgb, 0.42, alpha) : 'rgba(255,233,198,' + alpha + ')';
+            for (seg = 0; seg < 4; seg++) {
+              wig = Math.sin(seed + i * 2.1 + seg * 1.7) * 0.022;
+              wig2 = Math.sin(seed + i * 2.1 + (seg + 1) * 1.7) * 0.022;
               if (vertical) {
-                s = w * 0.16;
-                quad([P(x + w * t, y), P(x + w * t + s, y), P(x + w * t + s, y + h), P(x + w * t, y + h)], n, fill, null, 0.015);
+                quad([P(x + w * (t + wig), y + h * seg / 4), P(x + w * (t + wig + wid), y + h * seg / 4),
+                      P(x + w * (t + wig2 + wid), y + h * (seg + 1) / 4), P(x + w * (t + wig2), y + h * (seg + 1) / 4)],
+                     n, fill, null, 0.015);
               } else {
-                s = h * 0.16;
-                quad([P(x, y + h * t), P(x + w, y + h * t), P(x + w, y + h * t + s), P(x, y + h * t + s)], n, fill, null, 0.015);
+                quad([P(x + w * seg / 4, y + h * (t + wig)), P(x + w * (seg + 1) / 4, y + h * (t + wig2)),
+                      P(x + w * (seg + 1) / 4, y + h * (t + wig2 + wid)), P(x + w * seg / 4, y + h * (t + wig + wid))],
+                     n, fill, null, 0.015);
               }
             }
-            var lite = 'rgba(255,232,196,' + ((frameFinish.grain || 0.2) * 0.45) + ')';
-            if (vertical) {
-              s = w * 0.12;
-              quad([P(x + w * 0.34, y), P(x + w * 0.34 + s, y), P(x + w * 0.34 + s, y + h), P(x + w * 0.34, y + h)], n, lite, null, 0.016);
-            } else {
-              s = h * 0.12;
-              quad([P(x, y + h * 0.34), P(x + w, y + h * 0.34), P(x + w, y + h * 0.34 + s), P(x, y + h * 0.34 + s)], n, lite, null, 0.016);
-            }
-          } else if (frameFinish.kind === 'metal') {
-            var sheen = 'rgba(255,255,255,' + (frameFinish.sheen || 0.18) + ')';
-            if (vertical) {
-              s = w * 0.24;
-              quad([P(x + w * 0.26, y), P(x + w * 0.26 + s, y), P(x + w * 0.26 + s, y + h), P(x + w * 0.26, y + h)], n, sheen, null, 0.015);
-            } else {
-              s = h * 0.24;
-              quad([P(x, y + h * 0.26), P(x + w, y + h * 0.26), P(x + w, y + h * 0.26 + s), P(x, y + h * 0.26 + s)], n, sheen, null, 0.015);
-            }
+          }
+          if (w > 0.8 && h > 0.8) {
+            var kx = x + w * (0.3 + rnd(seed + 40) * 0.4), ky = y + h * (0.3 + rnd(seed + 41) * 0.4);
+            var kr = Math.min(w, h) * 0.055;
+            quad([P(kx, ky - kr * 1.7), P(kx + kr, ky), P(kx, ky + kr * 1.7), P(kx - kr, ky)],
+                 n, rgba(rgb, 0.38, grain * 1.5), null, 0.016);
+            quad([P(kx, ky - kr * 0.9), P(kx + kr * 0.5, ky), P(kx, ky + kr * 0.9), P(kx - kr * 0.5, ky)],
+                 n, rgba(rgb, 0.25, grain * 1.8), null, 0.017);
           }
         }
 
-        function box(x, y, w, h, z0, z1, rgb, xf, nxf) {
-          var stroke = 'rgba(0,0,0,0.20)';
+        /* style: {kind:'metal'|'matt'|'wood', grain:'v'|'h'} — front face gets a
+           sheen gradient across the member; side faces are lit from their normal */
+        function box(x, y, w, h, z0, z1, rgb, xf, nxf, style) {
+          var stroke = 'rgba(0,0,0,0.22)';
           function P(px, py, pz) { return xfPt(xf, px, py, pz); }
-          quad([P(x, y, z1), P(x + w, y, z1), P(x + w, y + h, z1), P(x, y + h, z1)], xfN(nxf, [0, 0, 1]), shade(rgb, 1), stroke);
-          quad([P(x + w, y, z0), P(x, y, z0), P(x, y + h, z0), P(x + w, y + h, z0)], xfN(nxf, [0, 0, -1]), shade(rgb, 0.6), stroke);
-          quad([P(x, y, z0), P(x, y, z1), P(x, y + h, z1), P(x, y + h, z0)], xfN(nxf, [-1, 0, 0]), shade(rgb, 0.72), stroke);
-          quad([P(x + w, y, z1), P(x + w, y, z0), P(x + w, y + h, z0), P(x + w, y + h, z1)], xfN(nxf, [1, 0, 0]), shade(rgb, 0.86), stroke);
-          quad([P(x, y + h, z1), P(x + w, y + h, z1), P(x + w, y + h, z0), P(x, y + h, z0)], xfN(nxf, [0, 1, 0]), shade(rgb, 1.16), stroke);
-          quad([P(x, y, z0), P(x + w, y, z0), P(x + w, y, z1), P(x, y, z1)], xfN(nxf, [0, -1, 0]), shade(rgb, 0.55), stroke);
-          frontDetail(x, y, w, h, z1, rgb, xf, nxf);
+          var isFrame = rgb === frameRgb;
+          var kind = (style && style.kind) || (isFrame && frameFinish ? frameFinish.kind : 'matt');
+          var vertical = style && style.grain ? style.grain === 'v' : h >= w;
+          quad([P(x, y, z1), P(x + w, y, z1), P(x + w, y + h, z1), P(x, y + h, z1)], xfN(nxf, [0, 0, 1]),
+               null, stroke, 0, false, { t: 'front', rgb: rgb, kind: kind, vertical: vertical });
+          quad([P(x + w, y, z0), P(x, y, z0), P(x, y + h, z0), P(x + w, y + h, z0)], xfN(nxf, [0, 0, -1]), rgb, stroke);
+          quad([P(x, y, z0), P(x, y, z1), P(x, y + h, z1), P(x, y + h, z0)], xfN(nxf, [-1, 0, 0]), rgb, stroke);
+          quad([P(x + w, y, z1), P(x + w, y, z0), P(x + w, y + h, z0), P(x + w, y + h, z1)], xfN(nxf, [1, 0, 0]), rgb, stroke);
+          quad([P(x, y + h, z1), P(x + w, y + h, z1), P(x + w, y + h, z0), P(x, y + h, z0)], xfN(nxf, [0, 1, 0]), rgb, stroke);
+          quad([P(x, y, z0), P(x + w, y, z0), P(x + w, y, z1), P(x, y, z1)], xfN(nxf, [0, -1, 0]), rgb, stroke);
+          if (kind === 'wood' && isFrame) woodGrain(x, y, w, h, z1, rgb, xf, nxf, vertical);
         }
 
         function glassPane(x, y, w, h, z, xf) {
           var g = GLASS[state.glass];
           function P(px, py) { return xfPt(xf, px, py, z); }
-          quad([P(x, y), P(x + w, y), P(x + w, y + h), P(x, y + h)], [0, 0, 1], g.fill, 'rgba(255,255,255,0.25)', 0, true);
-          var ts = [0.30, 0.58], i, t;
-          for (i = 0; i < ts.length; i++) {
-            t = ts[i];
-            quad([P(x + w * (t - 0.18), y), P(x + w * (t - 0.05), y), P(x + w * (t + 0.13), y + h), P(x + w * t, y + h)],
-              [0, 0, 1], 'rgba(255,255,255,' + g.streak + ')', null, 0.02, true);
+          quad([P(x, y), P(x + w, y), P(x + w, y + h), P(x, y + h)], [0, 0, 1], null,
+               'rgba(18,28,30,0.38)', 0, true, { t: 'glass' });
+          /* soft diagonal sky reflections, feathered at the edges */
+          var bands = [[0.16, 0.30, 1], [0.46, 0.58, 0.55], [0.72, 0.80, 0.35]], i, b;
+          for (i = 0; i < bands.length; i++) {
+            b = bands[i];
+            quad([P(x + w * (b[0] - 0.16), y), P(x + w * (b[1] - 0.16), y), P(x + w * b[1], y + h), P(x + w * b[0], y + h)],
+              [0, 0, 1], null, null, 0.02, true, { t: 'streak', a: g.streak * b[2], rgb: g.streakRgb || '255,255,255' });
           }
+          /* reflected horizon band + bright top edge, like real glazing */
+          quad([P(x, y + h * 0.16), P(x + w, y + h * 0.16), P(x + w, y + h * 0.30), P(x, y + h * 0.30)],
+            [0, 0, 1], 'rgba(' + (g.streakRgb || '255,255,255') + ',' + (g.streak * 0.32) + ')', null, 0.018, true);
+          quad([P(x, y + h * 0.965), P(x + w, y + h * 0.965), P(x + w, y + h), P(x, y + h)],
+            [0, 0, 1], 'rgba(' + (g.streakRgb || '255,255,255') + ',' + (g.streak * 0.9) + ')', null, 0.019, true);
         }
 
         function hingeXf(hx, side, angleRad) {
@@ -2686,7 +2729,8 @@
           };
         }
 
-        /* one framed panel; opts: xf/nxf, railY (ft from panel bottom), solidBelow (ft), handle, handleSide */
+        /* one framed panel; opts: xf/nxf, railY (ft from panel bottom), solidBelow (ft),
+           handle, handleSide, hingeSide */
         function panel(x, y, w, h, z, depth, fw, rgb, opts) {
           opts = opts || {};
           var xf = opts.xf || null, nxf = opts.nxf || null;
@@ -2696,30 +2740,65 @@
           box(x + fw, y + h - fw, w - 2 * fw, fw, z0, z1, rgb, xf, nxf);
           box(x + fw, y, w - 2 * fw, fw, z0, z1, rgb, xf, nxf);
           var ix = x + fw, iy = y + fw, iw = w - 2 * fw, ih = h - 2 * fw;
+          /* glazing bead holding the glass, slightly proud of the pane */
+          function bead(gx, gy, gw, gh) {
+            var bw = Math.max(fw * 0.34, 0.035), bz0 = z - 0.012, bz1 = z1 - 0.018;
+            box(gx, gy, bw, gh, bz0, bz1, rgb, xf, nxf);
+            box(gx + gw - bw, gy, bw, gh, bz0, bz1, rgb, xf, nxf);
+            box(gx + bw, gy + gh - bw, gw - 2 * bw, bw, bz0, bz1, rgb, xf, nxf);
+            box(gx + bw, gy, gw - 2 * bw, bw, bz0, bz1, rgb, xf, nxf);
+          }
           if (opts.solidBelow) {
             var sh = Math.min(opts.solidBelow, ih - 0.4);
-            box(ix, iy, iw, sh, z0 + 0.03, z1 - 0.03, rgb, xf, nxf);
+            box(ix, iy, iw, sh, z0 + 0.03, z1 - 0.03, rgb, xf, nxf, { grain: 'v' });
             box(ix, iy + sh, iw, fw * 0.8, z0, z1, rgb, xf, nxf);
             glassPane(ix, iy + sh + fw * 0.8, iw, ih - sh - fw * 0.8, z, xf);
+            bead(ix, iy + sh + fw * 0.8, iw, ih - sh - fw * 0.8);
           } else if (opts.railY) {
             var ry = y + opts.railY;
             box(ix, ry, iw, fw * 0.8, z0, z1, rgb, xf, nxf);
             glassPane(ix, iy, iw, ry - iy, z, xf);
+            bead(ix, iy, iw, ry - iy);
             glassPane(ix, ry + fw * 0.8, iw, iy + ih - ry - fw * 0.8, z, xf);
+            bead(ix, ry + fw * 0.8, iw, iy + ih - ry - fw * 0.8);
           } else {
             glassPane(ix, iy, iw, ih, z, xf);
+            bead(ix, iy, iw, ih);
+          }
+          if (opts.hingeSide) {
+            var hxx = opts.hingeSide === 'left' ? x - 0.015 : x + w - 0.075;
+            var hingeRgb = [148, 152, 156], hi;
+            for (hi = 0; hi < 3; hi++) {
+              var hyy = y + h * (0.16 + hi * 0.34);
+              box(hxx, hyy, 0.09, 0.30, z1 - 0.05, z1 + 0.035, hingeRgb, xf, nxf, { kind: 'metal' });
+              box(hxx + 0.028, hyy - 0.03, 0.034, 0.36, z1 + 0.02, z1 + 0.07, [104, 108, 112], xf, nxf, { kind: 'metal' });
+            }
           }
           if (opts.handle) {
             var hx = opts.handleSide === 'left' ? x + fw * 0.55 : x + w - fw * 1.45;
+            var dark = [36, 36, 40], steel = [96, 100, 106], steelLite = [150, 155, 160];
             if (opts.handle === 'slide') {
-              box(hx, y + h * 0.42, fw * 0.9, Math.min(0.85, h * 0.3), z1, z1 + 0.09, [30, 30, 34], xf, nxf);
+              /* recessed pull: backplate, finger groove, lit inner lip */
+              var ph = Math.min(0.85, h * 0.3), py = y + h * 0.42;
+              box(hx, py, fw * 0.95, ph, z1, z1 + 0.055, dark, xf, nxf, { kind: 'matt' });
+              box(hx + fw * 0.22, py + ph * 0.10, fw * 0.52, ph * 0.80, z1 + 0.04, z1 + 0.075, [14, 14, 16], xf, nxf, { kind: 'matt' });
+              box(hx + fw * 0.16, py + ph * 0.10, fw * 0.10, ph * 0.80, z1 + 0.06, z1 + 0.09, steelLite, xf, nxf, { kind: 'metal' });
             } else if (opts.handle === 'long') {
-              box(hx, y + h * 0.30, fw * 0.8, h * 0.42, z1 + 0.05, z1 + 0.14, [30, 30, 34], xf, nxf);
-            } else { /* lever */
+              /* bar pull on two standoff mounts */
+              var by = y + h * 0.30, bh = h * 0.42;
+              box(hx, by + bh * 0.06, fw * 0.8, 0.14, z1, z1 + 0.17, steel, xf, nxf, { kind: 'metal' });
+              box(hx, by + bh * 0.82, fw * 0.8, 0.14, z1, z1 + 0.17, steel, xf, nxf, { kind: 'metal' });
+              box(hx + fw * 0.12, by, fw * 0.56, bh, z1 + 0.13, z1 + 0.22, steelLite, xf, nxf, { kind: 'metal' });
+            } else { /* lever on a backplate, with keyhole and screws */
               var hy = opts.handleY || (y + h * 0.48);
-              box(hx, hy - 0.32, fw * 0.95, 0.72, z1, z1 + 0.06, [30, 30, 34], xf, nxf);
-              var lx = opts.handleSide === 'left' ? hx : hx - 0.34;
-              box(lx, hy + 0.08, 0.42, 0.09, z1 + 0.05, z1 + 0.15, [30, 30, 34], xf, nxf);
+              box(hx, hy - 0.34, fw * 0.95, 0.78, z1, z1 + 0.05, steel, xf, nxf, { kind: 'metal' });
+              box(hx + fw * 0.34, hy - 0.26, fw * 0.27, 0.13, z1 + 0.05, z1 + 0.075, [16, 16, 18], xf, nxf, { kind: 'matt' });
+              box(hx + fw * 0.30, hy + 0.34, fw * 0.35, 0.045, z1 + 0.05, z1 + 0.07, dark, xf, nxf, { kind: 'matt' });
+              box(hx + fw * 0.30, hy - 0.10, fw * 0.35, 0.045, z1 + 0.05, z1 + 0.07, dark, xf, nxf, { kind: 'matt' });
+              var lx = opts.handleSide === 'left' ? hx + fw * 0.2 : hx - 0.30;
+              box(hx + fw * 0.28, hy + 0.10, fw * 0.4, 0.13, z1 + 0.05, z1 + 0.16, steel, xf, nxf, { kind: 'metal' });
+              box(lx, hy + 0.115, 0.44, 0.10, z1 + 0.12, z1 + 0.20, steelLite, xf, nxf, { kind: 'metal' });
+              box(opts.handleSide === 'left' ? lx + 0.40 : lx, hy + 0.10, 0.05, 0.13, z1 + 0.12, z1 + 0.20, steel, xf, nxf, { kind: 'metal' });
             }
           }
         }
@@ -2733,20 +2812,82 @@
           var fw = clamp(Math.min(W, H) * 0.05, 0.13, 0.24);
           var z0 = -0.16, z1 = 0.16;
 
-          /* wall, recess, floor */
-          quad([[-W / 2 - 1.8, -0.05, -0.55], [W / 2 + 1.8, -0.05, -0.55], [W / 2 + 1.8, H + 1.3, -0.55], [-W / 2 - 1.8, H + 1.3, -0.55]],
-            [0, 0, 1], '#e7e0d0', null, -2, true);
-          quad([[-W / 2 - 0.05, -0.02, -0.5], [W / 2 + 0.05, -0.02, -0.5], [W / 2 + 0.05, H + 0.05, -0.5], [-W / 2 - 0.05, H + 0.05, -0.5]],
-            [0, 0, 1], '#39423f', null, -1.9, true);
-          quad([[-W / 2 - 1.8, 0, 2.9], [W / 2 + 1.8, 0, 2.9], [W / 2 + 1.8, 0, -0.55], [-W / 2 - 1.8, 0, -0.55]],
-            [0, 1, 0], '#9a7c5c', null, -2, true);
-          var px;
-          for (px = -Math.floor(W / 2) - 1; px <= W / 2 + 1; px += 1) {
-            quad([[px, 0.005, 2.9], [px + 0.03, 0.005, 2.9], [px + 0.03, 0.005, -0.55], [px, 0.005, -0.55]],
-              [0, 1, 0], 'rgba(0,0,0,0.13)', null, -1.95, true);
+          /* room: plaster wall, dim interior with curtains, plank floor, soft shadows */
+          var wallL = -W / 2 - 1.9, wallR = W / 2 + 1.9, wallT = H + 1.35;
+          quad([[wallL, -0.05, -0.55], [wallR, -0.05, -0.55], [wallR, wallT, -0.55], [wallL, wallT, -0.55]],
+            [0, 0, 1], null, null, -2, true, { t: 'wall' });
+          quad([[wallL, -0.05, -0.55], [wallR, -0.05, -0.55], [wallR, wallT, -0.55], [wallL, wallT, -0.55]],
+            [0, 0, 1], null, null, -1.99, true, { t: 'noise' });
+          /* soft drop shadow the frame casts on the wall (layered, feathered) */
+          var shLayers = [[0.16, 0.05], [0.10, 0.07], [0.05, 0.10]], si;
+          for (si = 0; si < shLayers.length; si++) {
+            var ex = shLayers[si][0];
+            quad([[-W / 2 - ex + 0.07, -ex - 0.05, -0.545], [W / 2 + ex + 0.07, -ex - 0.05, -0.545],
+                  [W / 2 + ex + 0.07, H + ex - 0.05, -0.545], [-W / 2 - ex + 0.07, H + ex - 0.05, -0.545]],
+              [0, 0, 1], 'rgba(40,32,22,' + shLayers[si][1] + ')', null, -1.97 + si * 0.005, true);
           }
-          quad([[-W / 2 - 0.15, 0.01, 1.05], [W / 2 + 0.15, 0.01, 1.05], [W / 2 + 0.15, 0.01, -0.45], [-W / 2 - 0.15, 0.01, -0.45]],
-            [0, 1, 0], 'rgba(0,0,0,0.20)', null, -1.9, true);
+          /* skirting board along the wall base */
+          quad([[wallL, 0, -0.53], [wallR, 0, -0.53], [wallR, 0.34, -0.53], [wallL, 0.34, -0.53]],
+            [0, 0, 1], null, null, -1.965, true, { t: 'skirt' });
+          quad([[wallL, 0.34, -0.53], [wallR, 0.34, -0.53], [wallR, 0.375, -0.53], [wallL, 0.375, -0.53]],
+            [0, 0, 1], 'rgba(70,58,42,0.35)', null, -1.96, true);
+          /* interior seen through the glass */
+          quad([[-W / 2 - 0.05, -0.02, -0.5], [W / 2 + 0.05, -0.02, -0.5], [W / 2 + 0.05, H + 0.05, -0.5], [-W / 2 - 0.05, H + 0.05, -0.5]],
+            [0, 0, 1], null, null, -1.9, true, { t: 'interior' });
+          /* curtains with folds, gathered at both sides */
+          var ci, cf, cw2 = Math.min(W * 0.17, 0.85);
+          for (ci = 0; ci < 2; ci++) {
+            var cx0 = ci === 0 ? -W / 2 : W / 2 - cw2;
+            for (cf = 0; cf < 7; cf++) {
+              var fx0 = cx0 + cw2 * cf / 7, fx1 = cx0 + cw2 * (cf + 1) / 7;
+              quad([[fx0, 0, -0.47], [fx1, 0, -0.47], [fx1, H, -0.47], [fx0, H, -0.47]],
+                [0, 0, 1], cf % 2 ? '#c4b294' : '#e9dec7', null, -1.86, true);
+            }
+            quad([[cx0, H - 0.16, -0.465], [cx0 + cw2, H - 0.16, -0.465], [cx0 + cw2, H, -0.465], [cx0, H, -0.465]],
+              [0, 0, 1], 'rgba(90,72,50,0.30)', null, -1.855, true);
+          }
+          /* ambient occlusion inside the opening edges */
+          var ao = [[0.20, 0.10], [0.12, 0.14], [0.06, 0.18]], ai;
+          for (ai = 0; ai < ao.length; ai++) {
+            var aw = ao[ai][0], aa = 'rgba(10,14,13,' + ao[ai][1] + ')';
+            quad([[-W / 2, 0, -0.46], [-W / 2 + aw, 0, -0.46], [-W / 2 + aw, H, -0.46], [-W / 2, H, -0.46]], [0, 0, 1], aa, null, -1.84, true);
+            quad([[-W / 2, H - aw, -0.46], [W / 2, H - aw, -0.46], [W / 2, H, -0.46], [-W / 2, H, -0.46]], [0, 0, 1], aa, null, -1.84, true);
+          }
+          /* plank floor: varied tones, grain, staggered joints */
+          var plankW = 0.62, px, pi = 0;
+          for (px = wallL; px < wallR; px += plankW, pi++) {
+            var base = [158, 120, 84], pf = 0.86 + rnd(pi * 7.1) * 0.26;
+            var prgb = [base[0] * pf, base[1] * pf, base[2] * pf];
+            quad([[px, 0, 2.9], [px + plankW, 0, 2.9], [px + plankW, 0, -0.55], [px, 0, -0.55]],
+              [0, 1, 0], null, null, -2, true, { t: 'floor', rgb: prgb });
+            quad([[px, 0.004, 2.9], [px + 0.022, 0.004, 2.9], [px + 0.022, 0.004, -0.55], [px, 0.004, -0.55]],
+              [0, 1, 0], 'rgba(52,36,20,0.45)', null, -1.08, true);
+            var gi;
+            for (gi = 0; gi < 2; gi++) {
+              var gx = px + plankW * (0.3 + rnd(pi * 3 + gi) * 0.45);
+              quad([[gx, 0.004, 2.9], [gx + 0.014, 0.004, 2.9], [gx + 0.014, 0.004, -0.55], [gx, 0.004, -0.55]],
+                [0, 1, 0], 'rgba(80,54,30,0.16)', null, -1.08, true);
+            }
+            var jz = -0.3 + rnd(pi * 11.3) * 2.6;
+            quad([[px, 0.004, jz], [px + plankW, 0.004, jz], [px + plankW, 0.004, jz + 0.025], [px, 0.004, jz + 0.025]],
+              [0, 1, 0], 'rgba(52,36,20,0.40)', null, -1.08, true);
+          }
+          /* polished sheen + the window's soft reflection on the floor */
+          quad([[wallL, 0.006, 2.9], [wallR, 0.006, 2.9], [wallR, 0.006, -0.55], [wallL, 0.006, -0.55]],
+            [0, 1, 0], null, null, -1.02, true, { t: 'sheen' });
+          var refl = [[0.52, 0.05], [0.44, 0.07], [0.36, 0.09]], ri;
+          for (ri = 0; ri < refl.length; ri++) {
+            var rw = W * refl[ri][0];
+            quad([[-rw + 0.1, 0.008, 2.15], [rw + 0.1, 0.008, 2.15], [rw + 0.1, 0.008, 0.05], [-rw + 0.1, 0.008, 0.05]],
+              [0, 1, 0], 'rgba(220,238,244,' + refl[ri][1] + ')', null, -0.98 + ri * 0.01, true);
+          }
+          /* soft contact shadow under the frame */
+          var cs = [[0.30, 1.25, 0.07], [0.18, 0.95, 0.10], [0.08, 0.65, 0.14]], ki;
+          for (ki = 0; ki < cs.length; ki++) {
+            quad([[-W / 2 - cs[ki][0] + 0.08, 0.01, cs[ki][1]], [W / 2 + cs[ki][0] + 0.08, 0.01, cs[ki][1]],
+                  [W / 2 + cs[ki][0] + 0.08, 0.01, -0.45], [-W / 2 - cs[ki][0] + 0.08, 0.01, -0.45]],
+              [0, 1, 0], 'rgba(30,22,14,' + cs[ki][2] + ')', null, -0.94 + ki * 0.01, true);
+          }
 
           /* outer frame */
           box(-W / 2, 0, fw, H, z0, z1, rgb);
@@ -2761,6 +2902,8 @@
           if (model === 'sliding2' || model === 'sliding3' || model === 'slidingDoor') {
             n = model === 'sliding3' ? 3 : 2;
             box(ix, 0, iw, fw * 0.65, z1, z1 + 0.1, rgb); /* bottom track lip */
+            box(ix, iy + ih - fw * 0.45, iw, fw * 0.45, z0, z1, [118, 122, 126], null, null, { kind: 'metal' }); /* head track */
+            box(ix, fw * 0.72, iw, 0.045, 0.0, 0.1, [150, 154, 158], null, null, { kind: 'metal' }); /* roller rail */
             step = iw / n; pw = step + 0.1;
             for (i = 0; i < n; i++) {
               pz = (i % 2 === 0) ? 0.07 : -0.07;
@@ -2786,18 +2929,18 @@
             if (W >= 3.2) {
               var sw = iw / 2 - 0.03;
               var hL = hingeXf(ix, 1, ang), hR = hingeXf(ix + iw, -1, ang);
-              panel(ix, iy, sw, ih, 0, 0.2, pfw, rgb, { xf: hL.pt, nxf: hL.n, handle: 'lever', handleSide: 'right' });
-              panel(ix + iw - sw, iy, sw, ih, 0, 0.2, pfw, rgb, { xf: hR.pt, nxf: hR.n, handle: 'lever', handleSide: 'left' });
+              panel(ix, iy, sw, ih, 0, 0.2, pfw, rgb, { xf: hL.pt, nxf: hL.n, handle: 'lever', handleSide: 'right', hingeSide: 'left' });
+              panel(ix + iw - sw, iy, sw, ih, 0, 0.2, pfw, rgb, { xf: hR.pt, nxf: hR.n, handle: 'lever', handleSide: 'left', hingeSide: 'right' });
             } else {
               var h1 = hingeXf(ix, 1, ang);
-              panel(ix, iy, iw - 0.03, ih, 0, 0.2, pfw, rgb, { xf: h1.pt, nxf: h1.n, handle: 'lever', handleSide: 'right' });
+              panel(ix, iy, iw - 0.03, ih, 0, 0.2, pfw, rgb, { xf: h1.pt, nxf: h1.n, handle: 'lever', handleSide: 'right', hingeSide: 'left' });
             }
           } else if (model === 'door') {
             var dang = (8 + state.open * 44) * Math.PI / 180;
             var hd = hingeXf(ix, 1, dang);
             panel(ix, iy, iw - 0.03, ih, 0, 0.22, clamp(fw, 0.15, 0.26), rgb, {
               xf: hd.pt, nxf: hd.n, solidBelow: Math.min(2.1, ih * 0.34),
-              handle: 'lever', handleSide: 'right', handleY: Math.min(3.3, iy + ih * 0.48)
+              handle: 'lever', handleSide: 'right', hingeSide: 'left', handleY: Math.min(3.3, iy + ih * 0.48)
             });
           }
         }
@@ -2814,8 +2957,13 @@
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
           var bg = ctx.createLinearGradient(0, 0, cw * 0.4, ch);
-          bg.addColorStop(0, '#0e3a33'); bg.addColorStop(0.62, '#07231f'); bg.addColorStop(1, '#041713');
+          bg.addColorStop(0, '#123a32'); bg.addColorStop(0.62, '#07231f'); bg.addColorStop(1, '#041713');
           ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, cw, ch);
+          var glow = ctx.createRadialGradient(cw * 0.30, ch * 0.14, 10, cw * 0.30, ch * 0.14, cw * 0.75);
+          glow.addColorStop(0, 'rgba(255,216,150,0.16)');
+          glow.addColorStop(1, 'rgba(255,216,150,0)');
+          ctx.fillStyle = glow;
           ctx.fillRect(0, 0, cw, ch);
 
           var t = totalInches();
@@ -2849,20 +2997,73 @@
             if (!f.always && rn[2] <= 0.02) continue;
             pts = []; avgZ = 0;
             for (j = 0; j < f.p.length; j++) { var q = proj(f.p[j]); pts.push(q); avgZ += q[2]; }
-            drawn.push({ pts: pts, fill: f.fill, stroke: f.stroke, z: avgZ / f.p.length + f.bias });
+            drawn.push({ pts: pts, fill: f.fill, stroke: f.stroke, n: f.n, fx: f.fx, z: avgZ / f.p.length + f.bias });
           }
           drawn.sort(function (a, b) { return a.z - b.z; });
           ctx.lineJoin = 'round';
+          function mid(a, b) { return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; }
+          function grad(p0, p1, stops) {
+            var gr = ctx.createLinearGradient(p0[0], p0[1], p1[0], p1[1]), k;
+            for (k = 0; k < stops.length; k++) gr.addColorStop(stops[k][0], stops[k][1]);
+            return gr;
+          }
+          /* sheen profile across a frame member, per finish */
+          var FRONT_STOPS = {
+            metal: [[0, 0.62, 0], [0.16, 1.04, 0.06], [0.30, 1.26, 0.38], [0.46, 1.0, 0.04], [0.76, 0.85, 0], [1, 0.62, 0]],
+            matt:  [[0, 0.58, 0], [0.28, 1.42, 0.10], [0.52, 1.02, 0.02], [1, 0.52, 0]],
+            wood:  [[0, 0.76, 0], [0.34, 1.10, 0.05], [0.68, 0.96, 0], [1, 0.72, 0]]
+          };
+          function resolveFill(d) {
+            if (Array.isArray(d.fill)) return shade(d.fill, lightFactor(d.n));
+            if (!d.fx) return d.fill;
+            var p = d.pts, fx = d.fx;
+            if (fx.t === 'front') {
+              var prof = FRONT_STOPS[fx.kind] || FRONT_STOPS.matt;
+              var lf = lightFactor(d.n), stops = [], k;
+              /* white matt must not blow out under the matt profile */
+              var lum = (fx.rgb[0] + fx.rgb[1] + fx.rgb[2]) / 3;
+              for (k = 0; k < prof.length; k++) {
+                var f = prof[k][1];
+                if (lum > 200) f = 1 + (f - 1) * 0.35;
+                stops.push([prof[k][0], shadeMix(fx.rgb, f * lf, prof[k][2])]);
+              }
+              return fx.vertical ? grad(mid(p[3], p[0]), mid(p[2], p[1]), stops)
+                                 : grad(mid(p[0], p[1]), mid(p[3], p[2]), stops);
+            }
+            if (fx.t === 'glass') return grad(p[3], p[1], GLASS[state.glass].stops);
+            if (fx.t === 'streak') return grad(mid(p[0], p[3]), mid(p[1], p[2]),
+              [[0, 'rgba(' + fx.rgb + ',0)'], [0.5, 'rgba(' + fx.rgb + ',' + fx.a + ')'], [1, 'rgba(' + fx.rgb + ',0)']]);
+            if (fx.t === 'wall') return grad(p[3], p[1],
+              [[0, '#f4ecdb'], [0.5, '#e7dcc6'], [1, '#d3c3a6']]);
+            if (fx.t === 'skirt') return grad(mid(p[0], p[1]), mid(p[3], p[2]),
+              [[0, '#cbbc9e'], [0.75, '#e2d6bc'], [1, '#efe6d0']]);
+            if (fx.t === 'interior') return grad(mid(p[3], p[2]), mid(p[0], p[1]),
+              [[0, '#57625c'], [0.55, '#3d4844'], [1, '#272f2c']]);
+            if (fx.t === 'floor') return grad(mid(p[0], p[1]), mid(p[3], p[2]),
+              [[0, shade(fx.rgb, 1.10)], [0.55, shade(fx.rgb, 0.98)], [1, shade(fx.rgb, 0.78)]]);
+            if (fx.t === 'sheen') return grad(mid(p[0], p[1]), mid(p[3], p[2]),
+              [[0, 'rgba(255,244,220,0.16)'], [0.5, 'rgba(255,244,220,0.05)'], [1, 'rgba(255,244,220,0)']]);
+            if (fx.t === 'noise') return getNoise();
+            return d.fill;
+          }
           for (i = 0; i < drawn.length; i++) {
             var d = drawn[i];
             ctx.beginPath();
             ctx.moveTo(d.pts[0][0], d.pts[0][1]);
             for (j = 1; j < d.pts.length; j++) ctx.lineTo(d.pts[j][0], d.pts[j][1]);
             ctx.closePath();
-            ctx.fillStyle = d.fill;
+            ctx.fillStyle = resolveFill(d);
+            if (d.fx && d.fx.t === 'noise') ctx.globalAlpha = 0.55;
             ctx.fill();
+            ctx.globalAlpha = 1;
             if (d.stroke) { ctx.strokeStyle = d.stroke; ctx.lineWidth = 1; ctx.stroke(); }
           }
+          /* gentle vignette so the room feels lit, not pasted on */
+          var vig = ctx.createRadialGradient(cw / 2, ch * 0.46, Math.min(cw, ch) * 0.42, cw / 2, ch * 0.46, Math.max(cw, ch) * 0.78);
+          vig.addColorStop(0, 'rgba(0,0,0,0)');
+          vig.addColorStop(1, 'rgba(2,12,10,0.30)');
+          ctx.fillStyle = vig;
+          ctx.fillRect(0, 0, cw, ch);
 
           /* dimension lines */
           var A = proj([-W / 2, 0, 0.22]), B = proj([W / 2, 0, 0.22]), C = proj([W / 2, H, 0.22]);
