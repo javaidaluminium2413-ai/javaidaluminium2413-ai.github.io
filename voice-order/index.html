@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>آواز سے آرڈر — JAVAID ALUMINUM KARACHI</title>
+<meta name="description" content="بول کر آرڈر دیں، لکھا ہوا آرڈر WhatsApp پر بھیجیں۔ JAVAID ALUMINUM KARACHI">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f4f7f7;color:#123}
+header{background:#0b6b6b;color:#fff;text-align:center;padding:18px 12px}
+header h1{margin:0;font-size:26px}header p{margin:6px 0 0;font-size:17px}
+main{max-width:640px;margin:0 auto;padding:14px}
+.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+#mic{width:100%;border:0;border-radius:16px;background:#0b6b6b;color:#fff;font-size:26px;font-weight:800;padding:22px 10px;cursor:pointer}
+#mic.listening{background:#b00020;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.75}}
+#status{text-align:center;font-size:18px;margin:10px 0 0;min-height:26px}
+#heard{background:#eef6f6;border-radius:10px;padding:10px;font-size:18px;min-height:48px;white-space:pre-wrap}
+.hint{font-size:16px;color:#345;line-height:1.7}
+table{width:100%;border-collapse:collapse;font-size:14px;direction:ltr}
+th,td{border-bottom:1px solid #dde;padding:6px 4px;text-align:left;white-space:nowrap}
+th{background:#eef6f6}
+td button{border:0;background:#fee;color:#b00020;border-radius:8px;padding:4px 8px;font-size:14px;cursor:pointer}
+#total{font-size:20px;font-weight:800;text-align:center;margin-top:10px}
+input,textarea{width:100%;font-size:18px;padding:12px;border:1px solid #bbb;border-radius:10px;margin-top:8px}
+.btn{width:100%;border:0;border-radius:14px;font-size:21px;font-weight:800;padding:16px;cursor:pointer;margin-top:10px}
+#wa{background:#25d366;color:#fff}#add{background:#eef6f6;color:#0b6b6b}#example{background:#fff3cd;color:#664d03}
+.small{font-size:14px;color:#567;line-height:1.7}
+</style>
+</head>
+<body>
+<header>
+<h1>آواز سے آرڈر دیں</h1>
+<p>JAVAID ALUMINUM KARACHI<br>021-36319421 / 0332-2418106</p>
+</header>
+<main>
+<section class="card">
+<button id="mic">🎤 بول کر آرڈر دیں</button>
+<p id="status">بٹن دبائیں اور بولیں</p>
+<p class="hint">مثال: ”DC-30B اٹھارہ فٹ کے پانچ سو پیس چیمپئن، اور M-23 اٹھارہ فٹ کے پانچ پیس چیمپئن“<br>
+بات ختم ہو تو لال بٹن دبائیں۔</p>
+<div id="heard"></div>
+</section>
+
+<section class="card">
+<h2 style="margin-top:0">آپ کا آرڈر</h2>
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th>#</th><th>Section</th><th>Size</th><th>Pcs</th><th>Colour</th><th>RFT</th><th></th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</div>
+<p id="total">کل: 0 RFT</p>
+<button class="btn" id="example">مثال دیکھیں</button>
+</section>
+
+<section class="card">
+<label style="font-size:18px;font-weight:700">آپ کا نام</label>
+<input id="name" placeholder="نام لکھیں">
+<label style="font-size:18px;font-weight:700;display:block;margin-top:14px">آواز نہ چلے تو یہاں لکھیں</label>
+<textarea id="manual" rows="3" placeholder="DC-30B 18 ft 10 pcs Champion"></textarea>
+<button class="btn" id="add">لکھا ہوا شامل کریں</button>
+<button class="btn" id="wa">WhatsApp پر آرڈر بھیجیں</button>
+<p class="small">بھیجنے سے پہلے لکھا ہوا آرڈر ضرور دیکھ لیں۔ مائیک کے لیے اجازت چاہیے، Chrome میں بہتر چلتا ہے۔ سیکشن کا نام صاف بولیں۔</p>
+</section>
+</main>
+
+<script>
+"use strict";
+const NUM = {
+"صفر":0,"ایک":1,"دو":2,"تین":3,"چار":4,"پانچ":5,"چھ":6,"چھے":6,"سات":7,"آٹھ":8,"نو":9,"دس":10,
+"گیارہ":11,"بارہ":12,"تیرہ":13,"چودہ":14,"پندرہ":15,"سولہ":16,"سترہ":17,"اٹھارہ":18,"انیس":19,"بیس":20,
+"اکیس":21,"تیئیس":23,"تیس":30,"بائیس":22,"تئیس":23,"چوبیس":24,"پچیس":25,"چھبیس":26,"ستائیس":27,"اٹھائیس":28,"انتیس":29,"تیس":30,
+"اکتیس":31,"بتیس":32,"تینتیس":33,"چونتیس":34,"پینتیس":35,"چھتیس":36,"سینتیس":37,"اڑتیس":38,"انتالیس":39,"چالیس":40,
+"اکتالیس":41,"بیالیس":42,"تینتالیس":43,"چوالیس":44,"پینتالیس":45,"چھیالیس":46,"سینتالیس":47,"اڑتالیس":48,"انچاس":49,"پچاس":50,
+"اکاون":51,"باون":52,"ترپن":53,"چون":54,"پچپن":55,"چھپن":56,"ستاون":57,"اٹھاون":58,"انسٹھ":59,"ساٹھ":60,
+"اکسٹھ":61,"باسٹھ":62,"تریسٹھ":63,"چونسٹھ":64,"پینسٹھ":65,"چھیاسٹھ":66,"سڑسٹھ":67,"اڑسٹھ":68,"انہتر":69,"ستر":70,
+"اکہتر":71,"بہتر":72,"تہتر":73,"چوہتر":74,"پچھتر":75,"چھہتر":76,"ستتر":77,"اٹھہتر":78,"اناسی":79,"اسی":80,
+"اکاسی":81,"بیاسی":82,"تراسی":83,"چوراسی":84,"پچاسی":85,"چھیاسی":86,"ستاسی":87,"اٹھاسی":88,"نواسی":89,"نوے":90,
+"اکانوے":91,"بانوے":92,"ترانوے":93,"چورانوے":94,"پچانوے":95,"چھیانوے":96,"ستانوے":97,"اٹھانوے":98,"ننانوے":99,
+"ek":1,"do":2,"teen":3,"char":4,"chaar":4,"panch":5,"paanch":5,"chhe":6,"saat":7,"aath":8,"nau":9,"das":10,
+"gyarah":11,"barah":12,"terah":13,"chaudah":14,"pandrah":15,"solah":16,"satrah":17,"atharah":18,"athara":18,"unnis":19,"bees":20,
+"tees":30,"chalees":40,"pachaas":50,"saath":60,"sattar":70,"assi":80,"nawway":90,
+"one":1,"two":2,"three":3,"four":4,"five":5,"six":6,"seven":7,"eight":8,"nine":9,"ten":10,
+"eleven":11,"twelve":12,"thirteen":13,"fourteen":14,"fifteen":15,"sixteen":16,"seventeen":17,"eighteen":18,"nineteen":19,"twenty":20,
+"thirty":30,"forty":40,"fifty":50,"sixty":60,"seventy":70,"eighty":80,"ninety":90
+};
+const MULT = {"سو":100,"ہزار":1000,"sau":100,"so":100,"hazaar":1000,"hazar":1000,"hundred":100,"thousand":1000};
+const COLOURS = [
+[/چیمپئن|چیمپین|شیمپئن|champion/i,"CHA"],[/بلیک\s*میٹ|black\s*matt|black\s*mat/i,"BM"],
+[/کالا|black/i,"BLACK"],[/سفید|white/i,"WHITE"],[/گرے|grey|gray/i,"GREY"],
+[/براؤن|brown|چاکلیٹ|chocolate/i,"BROWN"],[/ووڈ|wood/i,"WOOD"],[/سلور|silver|ڈل|dull/i,"DULL"],
+[/برونز|bronze/i,"BRONZE"],[/گولڈ|gold/i,"GOLD"]
+];
+function norm(s){
+  s=String(s||"").split(/(\s+)/).map(t=>(t in NUM)?String(NUM[t]):t).join("");
+  return s
+    .replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+    .replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d))
+    .replace(/ڈی\s*سی/g," DC ").replace(/ایم/g," M ").replace(/ڈی/g," D ")
+    .replace(/بی(?=\s|$)/g," B ").replace(/ای(?=\s|$)/g," E ").replace(/اے(?=\s|$)/g," A ");
+}
+function numbersIn(text){
+  const toks = norm(text).toLowerCase().replace(/[,،]/g," ").split(/\s+/).filter(Boolean);
+  const out=[]; let cur=null;
+  for(const t of toks){
+    if(/^\d+(\.\d+)?$/.test(t)){ if(cur!==null)out.push(cur); cur=parseFloat(t); }
+    else if(t in NUM){ if(cur!==null && cur>=20 && NUM[t]<10) cur+=NUM[t]; else { if(cur!==null)out.push(cur); cur=NUM[t]; } }
+    else if(t in MULT){ cur=(cur===null?1:cur)*MULT[t]; }
+    else if(cur!==null){ out.push(cur); cur=null; }
+  }
+  if(cur!==null)out.push(cur);
+  return out;
+}
+function parseOrder(text){
+  const clean = norm(text);
+  const parts = clean.split(/اور|پھر|،|,|;|\n|\band\b/i).map(s=>s.trim()).filter(Boolean);
+  const items=[];
+  for(const part of parts){
+    const m = part.match(/\b(DC|DG|KT|AL|ALD|M|D|B|L|P)[-\s]*(\d{1,3})\s*([A-Z]{0,2})\b/i);
+    if(!m) continue;
+    const section=(m[1]+"-"+m[2]+(m[3]||"")).toUpperCase().replace(/^([A-Z]+)-/,"$1-");
+    const rest=part.replace(m[0]," ");
+    const nums=numbersIn(rest);
+    if(nums.length<1) continue;
+    const size=nums[0], pcs=nums.length>1?nums[1]:1;
+    let colour="";
+    for(const [re,code] of COLOURS){ if(re.test(part)){colour=code;break;} }
+    items.push({section,size,pcs,colour,rft:size*pcs});
+  }
+  return items;
+}
+if(typeof module!=="undefined") module.exports={parseOrder,numbersIn};
+
+if(typeof document!=="undefined"){
+  let items=[];
+  const $=id=>document.getElementById(id);
+  function render(){
+    $("rows").innerHTML=items.map((it,i)=>
+      `<tr><td>${i+1}</td><td><b>${it.section}</b></td><td>${it.size} ft</td><td>${it.pcs}</td><td>${it.colour||"-"}</td><td>${it.rft.toLocaleString()}</td><td><button data-del="${i}">✕</button></td></tr>`).join("");
+    const total=items.reduce((a,b)=>a+b.rft,0);
+    $("total").textContent=`کل: ${total.toLocaleString()} RFT — ${items.length} آئٹم`;
+    document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{items.splice(+b.dataset.del,1);render();});
+  }
+  function addText(text){
+    const found=parseOrder(text);
+    if(!found.length){$("status").textContent="سمجھ نہیں آیا، دوبارہ بولیں یا لکھیں";return;}
+    items=items.concat(found); render();
+    $("status").textContent="آرڈر شامل ہو گیا، اور بولنا ہو تو مائیک دبائیں";
+  }
+  $("example").onclick=()=>{items=parseOrder("DC-30B اٹھارہ فٹ کے پانچ سو پیس چیمپئن، اور DC-26B اٹھارہ فٹ کے دو پیس چیمپئن، اور M-23 اٹھارہ فٹ کے پانچ پیس چیمپئن، اور M-28 اٹھارہ فٹ کے پانچ پیس چیمپئن، اور M-24 اٹھارہ فٹ کے پانچ پیس چیمپئن، اور D-45 اٹھارہ فٹ کے دو پیس چیمپئن، اور D-41 اٹھارہ فٹ کے دو پیس چیمپئن");render();};
+  $("add").onclick=()=>addText($("manual").value);
+  $("wa").onclick=()=>{
+    if(!items.length){$("status").textContent="پہلے آرڈر بولیں یا لکھیں";return;}
+    const total=items.reduce((a,b)=>a+b.rft,0);
+    const lines=items.map((it,i)=>`${i+1}. ${it.section} — ${it.size} ft x ${it.pcs} pcs = ${it.rft} ft${it.colour?" — "+it.colour:""}`);
+    const msg=`السلام علیکم، آواز سے آرڈر\nنام: ${$("name").value||"-"}\n\n${lines.join("\n")}\n\nکل: ${total.toLocaleString()} RFT`;
+    window.open("https://wa.me/923322418106?text="+encodeURIComponent(msg),"_blank");
+  };
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  let rec=null,listening=false,finalText="";
+  $("mic").onclick=()=>{
+    if(listening){rec.stop();return;}
+    if(!SR){$("status").textContent="اس فون پر آواز نہیں چلتی، نیچے لکھ کر بھیجیں";return;}
+    finalText=""; $("heard").textContent="";
+    rec=new SR(); rec.lang="ur-PK"; rec.continuous=true; rec.interimResults=true;
+    rec.onresult=e=>{
+      let interim="";
+      for(let i=e.resultIndex;i<e.results.length;i++){
+        if(e.results[i].isFinal) finalText+=e.results[i][0].transcript+" ";
+        else interim+=e.results[i][0].transcript;
+      }
+      $("heard").textContent=(finalText+interim).trim();
+    };
+    rec.onerror=e=>{ if(e.error==="not-allowed") $("status").textContent="مائیک کی اجازت دیں، پھر دوبارہ دبائیں"; };
+    rec.onend=()=>{
+      if(listening){ try{rec.start();return;}catch(_){} }
+      listening=false; $("mic").classList.remove("listening");
+      $("mic").textContent="🎤 بول کر آرڈر دیں";
+      if(finalText.trim()) addText(finalText);
+    };
+    listening=true; $("mic").classList.add("listening");
+    $("mic").textContent="🔴 بس — آرڈر بنائیں";
+    $("status").textContent="مائیک چل رہا ہے، بولیں…";
+    rec.start();
+  };
+  render();
+}
+</script>
+</body>
+</html>
