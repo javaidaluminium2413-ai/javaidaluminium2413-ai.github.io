@@ -1,191 +1,864 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ur" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
 <title>آواز سے آرڈر — JAVAID ALUMINUM KARACHI</title>
-<meta name="description" content="بول کر آرڈر دیں، لکھا ہوا آرڈر WhatsApp پر بھیجیں۔ JAVAID ALUMINUM KARACHI">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f4f7f7;color:#123}
-header{background:#0b6b6b;color:#fff;text-align:center;padding:18px 12px}
-header h1{margin:0;font-size:26px}header p{margin:6px 0 0;font-size:17px}
-main{max-width:640px;margin:0 auto;padding:14px}
-.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
-#mic{width:100%;border:0;border-radius:16px;background:#0b6b6b;color:#fff;font-size:26px;font-weight:800;padding:22px 10px;cursor:pointer}
-#mic.listening{background:#b00020;animation:pulse 1.2s infinite}
-@keyframes pulse{50%{opacity:.75}}
-#status{text-align:center;font-size:18px;margin:10px 0 0;min-height:26px}
-#heard{background:#eef6f6;border-radius:10px;padding:10px;font-size:18px;min-height:48px;white-space:pre-wrap}
-.hint{font-size:16px;color:#345;line-height:1.7}
-table{width:100%;border-collapse:collapse;font-size:14px;direction:ltr}
-th,td{border-bottom:1px solid #dde;padding:6px 4px;text-align:left;white-space:nowrap}
-th{background:#eef6f6}
-td button{border:0;background:#fee;color:#b00020;border-radius:8px;padding:4px 8px;font-size:14px;cursor:pointer}
-#total{font-size:20px;font-weight:800;text-align:center;margin-top:10px}
-input,textarea{width:100%;font-size:18px;padding:12px;border:1px solid #bbb;border-radius:10px;margin-top:8px}
-.btn{width:100%;border:0;border-radius:14px;font-size:21px;font-weight:800;padding:16px;cursor:pointer;margin-top:10px}
-#wa{background:#25d366;color:#fff}#add{background:#eef6f6;color:#0b6b6b}#example{background:#fff3cd;color:#664d03}
-.small{font-size:14px;color:#567;line-height:1.7}
+  :root{
+    --bg:#eef4f3; --card:#ffffff; --ink:#12211f; --muted:#4d625e;
+    --teal:#0b6e63; --teal-dark:#084f47; --teal-soft:#e0efec;
+    --maroon:#7a1f2b; --red:#c62828; --red-dark:#9e1b1b;
+    --wa:#128c4b; --wa-dark:#0d6e3a;
+    --line:#cfdedb; --field:#f7fbfa; --amber-bg:#fdf3e0; --amber-ink:#7a5410; --amber-line:#ecd9ac;
+    --shadow:0 10px 30px rgba(8,60,54,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1716; --card:#16211f; --ink:#edf5f3; --muted:#a7bcb8;
+      --teal:#2bb3a1; --teal-dark:#7fd8ca; --teal-soft:#1b2f2c;
+      --maroon:#e08a96; --red:#e05252; --red-dark:#c62828;
+      --wa:#1faa55; --wa-dark:#128c4b;
+      --line:#2b3d3a; --field:#101b1a; --amber-bg:#2c2412; --amber-ink:#f0cf8a; --amber-line:#57471d;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Noto Nastaliq Urdu","Segoe UI",system-ui,sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .latin{font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+  main{max-width:680px;margin:0 auto;padding:18px 16px 40px}
+  button,input,textarea,select{font:inherit}
+  button{cursor:pointer}
+  button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+
+  /* ---------- header ---------- */
+  header{text-align:center;padding:10px 4px 4px}
+  .brand{
+    direction:ltr;font-family:"Segoe UI",system-ui,Arial,sans-serif;
+    font-size:clamp(24px,6.4vw,36px);font-weight:800;letter-spacing:.5px;
+    color:var(--teal-dark);line-height:1.15;margin:0;
+  }
+  .brand .alum{color:var(--maroon)}
+  .tagline{font-size:19px;line-height:2;color:var(--muted);margin:2px 0 0}
+  .test-badge{
+    display:inline-block;margin-top:8px;padding:2px 16px 6px;border-radius:999px;
+    background:var(--amber-bg);color:var(--amber-ink);border:1.5px solid var(--amber-line);
+    font-size:16px;font-weight:700;line-height:1.9;
+  }
+
+  /* ---------- steps ---------- */
+  .steps{display:flex;gap:8px;margin:20px 0 6px}
+  .step{
+    flex:1;background:var(--card);border:1.5px solid var(--line);border-radius:16px;
+    padding:10px 6px 12px;text-align:center;box-shadow:var(--shadow);
+  }
+  .step .num{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;
+    font-family:"Segoe UI",system-ui,Arial,sans-serif;font-weight:800;font-size:18px;
+  }
+  .step p{margin:4px 0 0;font-size:17px;font-weight:700;line-height:1.9}
+
+  .card{
+    background:var(--card);border:1.5px solid var(--line);border-radius:20px;
+    padding:20px 18px;margin-top:16px;box-shadow:var(--shadow);
+  }
+  .card h2{margin:0 0 6px;font-size:24px;line-height:2;font-weight:700}
+  .hint{margin:0;color:var(--muted);font-size:17px;line-height:2.1}
+  .example{
+    margin-top:12px;background:var(--teal-soft);border-radius:14px;padding:12px 16px 16px;
+    font-size:18px;line-height:2.2;
+  }
+  .example b{color:var(--teal-dark)}
+  .example .code{direction:ltr;unicode-bidi:embed;font-family:"Segoe UI",system-ui,Arial,sans-serif;font-weight:700}
+
+  /* ---------- mic ---------- */
+  .mic-wrap{text-align:center;margin-top:18px}
+  #micBtn{
+    width:168px;height:168px;border-radius:50%;border:none;
+    background:var(--teal);color:#fff;
+    display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    box-shadow:0 14px 34px rgba(11,110,99,.35);
+    transition:transform .15s ease, background .15s ease;
+  }
+  #micBtn:active{transform:scale(.97)}
+  #micBtn svg{width:58px;height:58px;fill:#fff}
+  #micBtn .mic-label{font-size:21px;font-weight:700;line-height:1.9}
+  #micBtn.listening{background:var(--red);box-shadow:0 14px 34px rgba(198,40,40,.4);animation:pulse 1.6s ease-in-out infinite}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+  @media (prefers-reduced-motion:reduce){#micBtn.listening{animation:none}#micBtn{transition:none}}
+  #stopBtn{
+    display:none;width:100%;margin-top:16px;padding:10px 16px 16px;border:none;border-radius:16px;
+    background:var(--red);color:#fff;font-size:25px;font-weight:700;line-height:2;
+    box-shadow:0 10px 26px rgba(198,40,40,.35);
+  }
+  #stopBtn:active{background:var(--red-dark)}
+  body.listening #stopBtn{display:block}
+  .status{min-height:44px;margin-top:10px;font-size:18px;line-height:2.1;color:var(--muted);text-align:center}
+  .status.error{color:var(--red);font-weight:700}
+  .transcript{
+    display:none;margin-top:6px;background:var(--field);border:1.5px dashed var(--line);
+    border-radius:14px;padding:10px 16px 14px;font-size:20px;line-height:2.2;word-break:break-word;
+  }
+  .transcript.show{display:block}
+  .transcript .interim{color:var(--muted)}
+  .transcript .t-label{display:block;font-size:15px;color:var(--muted);line-height:1.9}
+
+  /* ---------- manual ---------- */
+  details.manual{margin-top:16px}
+  details.manual summary{
+    list-style:none;cursor:pointer;text-align:center;padding:8px 12px 12px;
+    border:1.5px solid var(--line);border-radius:14px;background:var(--field);
+    font-size:18px;font-weight:700;line-height:2;min-height:48px;
+  }
+  details.manual summary::-webkit-details-marker{display:none}
+  .manual-body{margin-top:12px}
+  textarea{
+    width:100%;min-height:96px;resize:vertical;border:1.5px solid var(--line);border-radius:14px;
+    background:var(--field);color:var(--ink);padding:10px 14px 14px;font-size:19px;line-height:2.1;
+  }
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .btn{
+    flex:1 1 160px;padding:8px 14px 12px;border-radius:14px;border:1.5px solid var(--teal);
+    background:var(--card);color:var(--teal-dark);font-size:18px;font-weight:700;line-height:2;min-height:52px;
+  }
+  .btn.solid{background:var(--teal);color:#fff}
+  .btn:active{opacity:.85}
+
+  /* ---------- order lines: compact table, many items ---------- */
+  .card.compact{padding:16px 12px}
+  #lines{margin-top:8px;display:flex;flex-direction:column;gap:5px}
+  .empty{
+    text-align:center;color:var(--muted);font-size:18px;line-height:2.2;
+    border:1.5px dashed var(--line);border-radius:14px;padding:16px 14px 20px;
+  }
+  .table-head,.line{
+    display:grid;align-items:center;gap:4px;
+    grid-template-columns:20px 1.35fr .62fr .78fr 1.02fr .88fr 30px;
+  }
+  .table-head{
+    padding:2px 6px 0;color:var(--muted);font-size:14px;font-weight:700;line-height:1.9;text-align:center;
+  }
+  .table-head .th-rft{direction:ltr;font-family:"Segoe UI",system-ui,Arial,sans-serif;font-size:13px}
+  .line{
+    border:1.5px solid var(--line);border-radius:10px;background:var(--field);padding:4px 6px;
+  }
+  .line-no{
+    font-family:"Segoe UI",system-ui,Arial,sans-serif;font-weight:800;font-size:12px;
+    background:var(--teal);color:#fff;border-radius:999px;padding:2px 0;text-align:center;line-height:1.5;
+  }
+  .line-total{
+    font-family:"Segoe UI",system-ui,Arial,sans-serif;font-weight:800;font-size:13.5px;
+    color:var(--teal-dark);direction:ltr;text-align:center;white-space:nowrap;
+  }
+  .remove-btn{
+    width:30px;height:36px;border-radius:8px;border:1.5px solid var(--line);padding:0;
+    background:var(--card);color:var(--red);font-size:15px;font-weight:800;line-height:1;
+    font-family:"Segoe UI",system-ui,Arial,sans-serif;
+  }
+  .line input{
+    width:100%;min-width:0;height:36px;border:1.5px solid var(--line);border-radius:8px;
+    background:var(--card);color:var(--ink);text-align:center;padding:2px 2px;
+    font-size:14px;font-weight:700;direction:ltr;
+    font-family:"Segoe UI",system-ui,Arial,sans-serif;
+  }
+  .line input.section-input{font-size:13.5px;letter-spacing:0}
+  .line input.colour-input{font-size:11px;letter-spacing:.2px}
+  @media (max-width:400px){
+    main{padding-left:10px;padding-right:10px}
+    .card.compact{padding:14px 8px}
+    .table-head,.line{grid-template-columns:17px 1.35fr .6fr .76fr 1fr .86fr 27px;gap:3px}
+    .line{padding:3px 4px}
+    .line input{font-size:13px;height:34px}
+    .line input.section-input{font-size:12.5px}
+    .line-total{font-size:12.5px}
+    .remove-btn{width:27px;height:34px}
+  }
+  .grand{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    margin-top:12px;background:var(--teal);color:#fff;border-radius:14px;padding:6px 16px 12px;
+    position:sticky;bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px),8px);z-index:2;
+    box-shadow:0 8px 22px rgba(8,60,54,.25);
+  }
+  .grand .g-label{font-size:19px;font-weight:700;line-height:2}
+  .grand .g-count{font-size:15px;font-weight:400;opacity:.9}
+  .grand .g-value{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-size:25px;font-weight:800;direction:ltr;white-space:nowrap}
+
+  .name-field{margin-top:16px}
+  .name-field label{display:block;font-size:18px;font-weight:700;line-height:2}
+  .name-field input{
+    width:100%;min-height:56px;border:1.5px solid var(--line);border-radius:14px;
+    background:var(--field);color:var(--ink);padding:6px 14px 10px;font-size:20px;
+  }
+
+  /* ---------- WhatsApp ---------- */
+  #waBtn{
+    display:flex;align-items:center;justify-content:center;gap:12px;
+    margin-top:18px;padding:12px 16px 18px;border-radius:18px;text-decoration:none;
+    background:var(--wa);color:#fff;font-size:26px;font-weight:700;line-height:2;
+    box-shadow:0 12px 30px rgba(18,140,75,.35);min-height:72px;text-align:center;
+  }
+  #waBtn svg{width:34px;height:34px;fill:#fff;flex:none}
+  #waBtn.disabled{background:var(--line);color:var(--muted);box-shadow:none;pointer-events:none}
+  #waBtn.disabled svg{fill:var(--muted)}
+  .wa-note{text-align:center;color:var(--muted);font-size:16px;line-height:2.1;margin:8px 0 0}
+  #copyBtn{width:100%}
+
+  /* ---------- limits / footer ---------- */
+  .limits{margin:0;padding:0 22px 0 0;list-style:none}
+  .limits li{position:relative;font-size:17px;line-height:2.2;padding-right:4px}
+  .limits li::before{content:"•";position:absolute;right:-18px;color:var(--teal);font-weight:800}
+  footer{text-align:center;margin-top:22px;color:var(--muted);font-size:17px;line-height:2.1}
+  footer .phone{direction:ltr;unicode-bidi:embed;font-family:"Segoe UI",system-ui,Arial,sans-serif;font-weight:800;color:var(--teal-dark);font-size:20px}
 </style>
 </head>
 <body>
-<header>
-<h1>آواز سے آرڈر دیں</h1>
-<p>JAVAID ALUMINUM KARACHI<br>021-36319421 / 0332-2418106</p>
-</header>
 <main>
-<section class="card">
-<button id="mic">🎤 بول کر آرڈر دیں</button>
-<p id="status">بٹن دبائیں اور بولیں</p>
-<p class="hint">مثال: ”DC-30B اٹھارہ فٹ کے پانچ سو پیس چیمپئن، اور M-23 اٹھارہ فٹ کے پانچ پیس چیمپئن“<br>
-بات ختم ہو تو لال بٹن دبائیں۔</p>
-<div id="heard"></div>
-</section>
+  <header>
+    <h1 class="brand">JAVAID <span class="alum">ALUMINUM</span> KARACHI</h1>
+    <p class="tagline">آواز سے آرڈر — بولیں، لکھا ہوا آرڈر بن جائے گا</p>
+  </header>
 
-<section class="card">
-<h2 style="margin-top:0">آپ کا آرڈر</h2>
-<div style="overflow-x:auto">
-<table>
-<thead><tr><th>#</th><th>Section</th><th>Size</th><th>Pcs</th><th>Colour</th><th>RFT</th><th></th></tr></thead>
-<tbody id="rows"></tbody>
-</table>
-</div>
-<p id="total">کل: 0 RFT</p>
-<button class="btn" id="example">مثال دیکھیں</button>
-</section>
+  <div class="steps" aria-hidden="true">
+    <div class="step"><span class="num">1</span><p>بولیں</p></div>
+    <div class="step"><span class="num">2</span><p>دیکھ کر ٹھیک کریں</p></div>
+    <div class="step"><span class="num">3</span><p>WhatsApp بھیجیں</p></div>
+  </div>
 
-<section class="card">
-<label style="font-size:18px;font-weight:700">آپ کا نام</label>
-<input id="name" placeholder="نام لکھیں">
-<label style="font-size:18px;font-weight:700;display:block;margin-top:14px">آواز نہ چلے تو یہاں لکھیں</label>
-<textarea id="manual" rows="3" placeholder="DC-30B 18 ft 10 pcs Champion"></textarea>
-<button class="btn" id="add">لکھا ہوا شامل کریں</button>
-<button class="btn" id="wa">WhatsApp پر آرڈر بھیجیں</button>
-<p class="small">بھیجنے سے پہلے لکھا ہوا آرڈر ضرور دیکھ لیں۔ مائیک کے لیے اجازت چاہیے، Chrome میں بہتر چلتا ہے۔ سیکشن کا نام صاف بولیں۔</p>
-</section>
+  <!-- Step 1: speak -->
+  <section class="card" aria-labelledby="speakTitle">
+    <h2 id="speakTitle">1۔ مائیک دبا کر بولیں</h2>
+    <p class="hint">ہر سیکشن کے لیے بتائیں: نام، سائز فٹ میں، کتنے پیس، اور رنگ۔</p>
+    <div class="example">
+      <b>مثال:</b> ”<span class="code">DC-30B</span> اٹھارہ فٹ پانچ سو پیس،
+      <span class="code">DC-26B</span> اٹھارہ فٹ دو سو پیس،
+      <span class="code">M-23</span> اٹھارہ فٹ سو پیس، چیمپئن“ — جتنے آئٹم ہوں، ایک ایک کر کے بولتے جائیں۔
+    </div>
+
+    <div class="mic-wrap">
+      <button id="micBtn" type="button" aria-label="مائیک شروع کریں">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-5a3.5 3.5 0 1 0-7 0v5A3.5 3.5 0 0 0 12 15zm6-3.5a6 6 0 0 1-11.03 3.32l-1.4 1.4A8 8 0 0 0 11 19.93V22h2v-2.07a8 8 0 0 0 5.43-3.71l-1.4-1.4A6 6 0 0 1 18 11.5z"/></svg>
+        <span class="mic-label" id="micLabel">بولیں</span>
+      </button>
+      <button id="stopBtn" type="button">بس — آرڈر بنائیں</button>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="transcript" id="transcriptBox">
+      <span class="t-label">جو سنا گیا:</span>
+      <span id="finalText"></span><span class="interim" id="interimText"></span>
+    </div>
+
+    <details class="manual">
+      <summary>بول نہیں سکتے؟ یہاں لکھ کر آرڈر بنائیں</summary>
+      <div class="manual-body">
+        <label for="manualText" class="hint">آرڈر اسی طرح لکھیں جیسے مثال میں ہے:</label>
+        <textarea id="manualText" placeholder="DC-30B اٹھارہ فٹ پانچ سو پیس، DC-26B اٹھارہ فٹ دو سو پیس، M-23 اٹھارہ فٹ سو پیس، چیمپئن"></textarea>
+        <div class="btn-row">
+          <button class="btn solid" id="manualParseBtn" type="button">لکھے ہوئے سے آرڈر بنائیں</button>
+          <button class="btn" id="exampleBtn" type="button">مثال کا آرڈر دیکھیں</button>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- Step 2: check -->
+  <section class="card compact" aria-labelledby="checkTitle">
+    <h2 id="checkTitle">2۔ لکھا ہوا آرڈر دیکھیں</h2>
+    <p class="hint">ہر آئٹم ایک چھوٹی لائن میں آئے گا، ٹوٹل نیچے خود ہوتا رہے گا۔ کوئی غلطی ہو تو یہیں ٹھیک کر لیں۔</p>
+    <div id="lines"></div>
+    <div class="btn-row">
+      <button class="btn" id="addLineBtn" type="button">+ ایک لائن اور شامل کریں</button>
+      <button class="btn" id="clearBtn" type="button">سب صاف کریں</button>
+    </div>
+    <div class="grand">
+      <span class="g-label">کل لمبائی <span class="g-count" id="grandCount"></span></span>
+      <span class="g-value" id="grandTotal">0 RFT</span>
+    </div>
+    <div class="name-field">
+      <label for="custName">آپ کا نام</label>
+      <input id="custName" type="text" autocomplete="name" placeholder="مثلاً: محمد اسلم — واٹر پمپ" />
+    </div>
+  </section>
+
+  <!-- Step 3: send -->
+  <section class="card" aria-labelledby="sendTitle">
+    <h2 id="sendTitle">3۔ WhatsApp پر بھیجیں</h2>
+    <a id="waBtn" class="disabled" href="#" target="_blank" rel="noopener" aria-disabled="true">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.3.7 4.6 1.9 6.6L4 29l7.7-2c1.3.7 2.8 1 4.3 1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.7c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3a9.7 9.7 0 0 1-1.5-5.1C7.5 10.5 11.3 6.7 16 6.7s8.5 3.8 8.5 8.5-3.8 9.5-8.5 9.5zm4.7-6.4c-.3-.1-1.5-.8-1.8-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a7.9 7.9 0 0 1-3.9-3.4c-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.5l-.8-2c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 3.9a13.6 13.6 0 0 0 5.3 4.7c2 1 2.4 1.1 3.2.9.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3z"/></svg>
+      <span>WhatsApp پر آرڈر بھیجیں</span>
+    </a>
+    <p class="wa-note">بٹن دبانے سے WhatsApp کھلے گا، آرڈر لکھا ہوا ملے گا — بس بھیج دیں۔</p>
+    <div class="btn-row">
+      <button class="btn" id="copyBtn" type="button">آرڈر کاپی کریں</button>
+    </div>
+  </section>
+
+  <!-- Honest limits -->
+  <section class="card" aria-labelledby="limitsTitle">
+    <h2 id="limitsTitle">ضروری باتیں</h2>
+    <ul class="limits">
+      <li>یہ لنک سے کھلتا ہے — WhatsApp کے اندر خودکار نہیں چلتا۔</li>
+      <li>مائیک کی اجازت دینا ہوگی، ورنہ آواز نہیں سنی جائے گی۔</li>
+      <li>Chrome براؤزر میں سب سے اچھا چلتا ہے۔</li>
+      <li>سیکشن کا نام صاف اور آہستہ بولیں، ملتے جلتے نام غلط سنے جا سکتے ہیں۔</li>
+      <li>بھیجنے سے پہلے لکھا ہوا آرڈر ضرور دیکھ لیں۔</li>
+      <li>اس صفحے پر قیمت نہیں لکھی جاتی — قیمت اور ڈسکاؤنٹ جاوید صاحب خود طے کریں گے۔</li>
+    </ul>
+  </section>
+
+  <footer>
+    JAVAID ALUMINUM KARACHI<br>
+    <span class="phone">0332-2418106</span>
+  </footer>
 </main>
 
-<script>
-"use strict";
-const NUM = {
-"صفر":0,"ایک":1,"دو":2,"تین":3,"چار":4,"پانچ":5,"چھ":6,"چھے":6,"سات":7,"آٹھ":8,"نو":9,"دس":10,
-"گیارہ":11,"بارہ":12,"تیرہ":13,"چودہ":14,"پندرہ":15,"سولہ":16,"سترہ":17,"اٹھارہ":18,"انیس":19,"بیس":20,
-"اکیس":21,"تیئیس":23,"تیس":30,"بائیس":22,"تئیس":23,"چوبیس":24,"پچیس":25,"چھبیس":26,"ستائیس":27,"اٹھائیس":28,"انتیس":29,"تیس":30,
-"اکتیس":31,"بتیس":32,"تینتیس":33,"چونتیس":34,"پینتیس":35,"چھتیس":36,"سینتیس":37,"اڑتیس":38,"انتالیس":39,"چالیس":40,
-"اکتالیس":41,"بیالیس":42,"تینتالیس":43,"چوالیس":44,"پینتالیس":45,"چھیالیس":46,"سینتالیس":47,"اڑتالیس":48,"انچاس":49,"پچاس":50,
-"اکاون":51,"باون":52,"ترپن":53,"چون":54,"پچپن":55,"چھپن":56,"ستاون":57,"اٹھاون":58,"انسٹھ":59,"ساٹھ":60,
-"اکسٹھ":61,"باسٹھ":62,"تریسٹھ":63,"چونسٹھ":64,"پینسٹھ":65,"چھیاسٹھ":66,"سڑسٹھ":67,"اڑسٹھ":68,"انہتر":69,"ستر":70,
-"اکہتر":71,"بہتر":72,"تہتر":73,"چوہتر":74,"پچھتر":75,"چھہتر":76,"ستتر":77,"اٹھہتر":78,"اناسی":79,"اسی":80,
-"اکاسی":81,"بیاسی":82,"تراسی":83,"چوراسی":84,"پچاسی":85,"چھیاسی":86,"ستاسی":87,"اٹھاسی":88,"نواسی":89,"نوے":90,
-"اکانوے":91,"بانوے":92,"ترانوے":93,"چورانوے":94,"پچانوے":95,"چھیانوے":96,"ستانوے":97,"اٹھانوے":98,"ننانوے":99,
-"ek":1,"do":2,"teen":3,"char":4,"chaar":4,"panch":5,"paanch":5,"chhe":6,"saat":7,"aath":8,"nau":9,"das":10,
-"gyarah":11,"barah":12,"terah":13,"chaudah":14,"pandrah":15,"solah":16,"satrah":17,"atharah":18,"athara":18,"unnis":19,"bees":20,
-"tees":30,"chalees":40,"pachaas":50,"saath":60,"sattar":70,"assi":80,"nawway":90,
-"one":1,"two":2,"three":3,"four":4,"five":5,"six":6,"seven":7,"eight":8,"nine":9,"ten":10,
-"eleven":11,"twelve":12,"thirteen":13,"fourteen":14,"fifteen":15,"sixteen":16,"seventeen":17,"eighteen":18,"nineteen":19,"twenty":20,
-"thirty":30,"forty":40,"fifty":50,"sixty":60,"seventy":70,"eighty":80,"ninety":90
-};
-const MULT = {"سو":100,"ہزار":1000,"sau":100,"so":100,"hazaar":1000,"hazar":1000,"hundred":100,"thousand":1000};
-const COLOURS = [
-[/چیمپئن|چیمپین|شیمپئن|champion/i,"CHA"],[/بلیک\s*میٹ|black\s*matt|black\s*mat/i,"BM"],
-[/کالا|black/i,"BLACK"],[/سفید|white/i,"WHITE"],[/گرے|grey|gray/i,"GREY"],
-[/براؤن|brown|چاکلیٹ|chocolate/i,"BROWN"],[/ووڈ|wood/i,"WOOD"],[/سلور|silver|ڈل|dull/i,"DULL"],
-[/برونز|bronze/i,"BRONZE"],[/گولڈ|gold/i,"GOLD"]
-];
-function norm(s){
-  s=String(s||"").split(/(\s+)/).map(t=>(t in NUM)?String(NUM[t]):t).join("");
-  return s
-    .replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d))
-    .replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d))
-    .replace(/ڈی\s*سی/g," DC ").replace(/ایم/g," M ").replace(/ڈی/g," D ")
-    .replace(/بی(?=\s|$)/g," B ").replace(/ای(?=\s|$)/g," E ").replace(/اے(?=\s|$)/g," A ");
-}
-function numbersIn(text){
-  const toks = norm(text).toLowerCase().replace(/[,،]/g," ").split(/\s+/).filter(Boolean);
-  const out=[]; let cur=null;
-  for(const t of toks){
-    if(/^\d+(\.\d+)?$/.test(t)){ if(cur!==null)out.push(cur); cur=parseFloat(t); }
-    else if(t in NUM){ if(cur!==null && cur>=20 && NUM[t]<10) cur+=NUM[t]; else { if(cur!==null)out.push(cur); cur=NUM[t]; } }
-    else if(t in MULT){ cur=(cur===null?1:cur)*MULT[t]; }
-    else if(cur!==null){ out.push(cur); cur=null; }
-  }
-  if(cur!==null)out.push(cur);
-  return out;
-}
-function parseOrder(text){
-  const clean = norm(text);
-  const parts = clean.split(/اور|پھر|،|,|;|\n|\band\b/i).map(s=>s.trim()).filter(Boolean);
-  const items=[];
-  for(const part of parts){
-    const m = part.match(/\b(DC|DG|KT|AL|ALD|M|D|B|L|P)[-\s]*(\d{1,3})\s*([A-Z]{0,2})\b/i);
-    if(!m) continue;
-    const section=(m[1]+"-"+m[2]+(m[3]||"")).toUpperCase().replace(/^([A-Z]+)-/,"$1-");
-    const rest=part.replace(m[0]," ");
-    const nums=numbersIn(rest);
-    if(nums.length<1) continue;
-    const size=nums[0], pcs=nums.length>1?nums[1]:1;
-    let colour="";
-    for(const [re,code] of COLOURS){ if(re.test(part)){colour=code;break;} }
-    items.push({section,size,pcs,colour,rft:size*pcs});
-  }
-  return items;
-}
-if(typeof module!=="undefined") module.exports={parseOrder,numbersIn};
+<datalist id="colourList">
+  <option value="CHAMPAGNE"></option>
+  <option value="BLACK MATT"></option>
+  <option value="BLACK POWDER COATING"></option>
+  <option value="WHITE"></option>
+  <option value="SILVER"></option>
+  <option value="GREY ANODIZE"></option>
+  <option value="SAND GREY"></option>
+  <option value="BROWN"></option>
+  <option value="CHOCOLATE"></option>
+  <option value="WOOD"></option>
+  <option value="GOLDEN"></option>
+  <option value="BRONZE"></option>
+  <option value="DULL"></option>
+  <option value="SAHARA"></option>
+</datalist>
 
-if(typeof document!=="undefined"){
-  let items=[];
-  const $=id=>document.getElementById(id);
-  function render(){
-    $("rows").innerHTML=items.map((it,i)=>
-      `<tr><td>${i+1}</td><td><b>${it.section}</b></td><td>${it.size} ft</td><td>${it.pcs}</td><td>${it.colour||"-"}</td><td>${it.rft.toLocaleString()}</td><td><button data-del="${i}">✕</button></td></tr>`).join("");
-    const total=items.reduce((a,b)=>a+b.rft,0);
-    $("total").textContent=`کل: ${total.toLocaleString()} RFT — ${items.length} آئٹم`;
-    document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{items.splice(+b.dataset.del,1);render();});
-  }
-  function addText(text){
-    const found=parseOrder(text);
-    if(!found.length){$("status").textContent="سمجھ نہیں آیا، دوبارہ بولیں یا لکھیں";return;}
-    items=items.concat(found); render();
-    $("status").textContent="آرڈر شامل ہو گیا، اور بولنا ہو تو مائیک دبائیں";
-  }
-  $("example").onclick=()=>{items=parseOrder("DC-30B اٹھارہ فٹ کے پانچ سو پیس چیمپئن، اور DC-26B اٹھارہ فٹ کے دو پیس چیمپئن، اور M-23 اٹھارہ فٹ کے پانچ پیس چیمپئن، اور M-28 اٹھارہ فٹ کے پانچ پیس چیمپئن، اور M-24 اٹھارہ فٹ کے پانچ پیس چیمپئن، اور D-45 اٹھارہ فٹ کے دو پیس چیمپئن، اور D-41 اٹھارہ فٹ کے دو پیس چیمپئن");render();};
-  $("add").onclick=()=>addText($("manual").value);
-  $("wa").onclick=()=>{
-    if(!items.length){$("status").textContent="پہلے آرڈر بولیں یا لکھیں";return;}
-    const total=items.reduce((a,b)=>a+b.rft,0);
-    const lines=items.map((it,i)=>`${i+1}. ${it.section} — ${it.size} ft x ${it.pcs} pcs = ${it.rft} ft${it.colour?" — "+it.colour:""}`);
-    const msg=`السلام علیکم، آواز سے آرڈر\nنام: ${$("name").value||"-"}\n\n${lines.join("\n")}\n\nکل: ${total.toLocaleString()} RFT`;
-    window.open("https://wa.me/923322418106?text="+encodeURIComponent(msg),"_blank");
+<script>
+(function(){
+  "use strict";
+
+  var WA_NUMBER = "923322418106";
+
+  /* ---------------- number words ---------------- */
+  var URDU_NUMBERS = {
+    "ایک":1,"دو":2,"تین":3,"چار":4,"پانچ":5,"چھ":6,"چھے":6,"سات":7,"آٹھ":8,"نو":9,"دس":10,
+    "گیارہ":11,"بارہ":12,"تیرہ":13,"چودہ":14,"پندرہ":15,"سولہ":16,"سترہ":17,"اٹھارہ":18,"انیس":19,"بیس":20,
+    "اکیس":21,"بائیس":22,"تئیس":23,"چوبیس":24,"پچیس":25,"چھبیس":26,"ستائیس":27,"اٹھائیس":28,"انتیس":29,"تیس":30,
+    "اکتیس":31,"بتیس":32,"تینتیس":33,"چونتیس":34,"پینتیس":35,"چھتیس":36,"سینتیس":37,"اڑتیس":38,"انتالیس":39,"چالیس":40,
+    "اکتالیس":41,"بیالیس":42,"تینتالیس":43,"چوالیس":44,"پینتالیس":45,"چھیالیس":46,"سینتالیس":47,"اڑتالیس":48,"انچاس":49,"پچاس":50,
+    "اکیاون":51,"باون":52,"ترپن":53,"چون":54,"پچپن":55,"چھپن":56,"ستاون":57,"اٹھاون":58,"انسٹھ":59,"ساٹھ":60,
+    "اکسٹھ":61,"باسٹھ":62,"تریسٹھ":63,"چونسٹھ":64,"پینسٹھ":65,"چھیاسٹھ":66,"سڑسٹھ":67,"اڑسٹھ":68,"انہتر":69,"ستر":70,
+    "اکہتر":71,"بہتر":72,"تہتر":73,"چوہتر":74,"پچھتر":75,"چھہتر":76,"ستتر":77,"اٹھہتر":78,"اناسی":79,"اسی":80,
+    "اکاسی":81,"بیاسی":82,"تراسی":83,"چوراسی":84,"پچاسی":85,"چھیاسی":86,"ستاسی":87,"اٹھاسی":88,"نواسی":89,"نوے":90,
+    "اکانوے":91,"بانوے":92,"ترانوے":93,"چورانوے":94,"پچانوے":95,"چھیانوے":96,"ستانوے":97,"اٹھانوے":98,"ننانوے":99,"سو":100,
+    "ڈیڑھ":1.5,"اڑھائی":2.5
   };
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  let rec=null,listening=false,finalText="";
-  $("mic").onclick=()=>{
-    if(listening){rec.stop();return;}
-    if(!SR){$("status").textContent="اس فون پر آواز نہیں چلتی، نیچے لکھ کر بھیجیں";return;}
-    finalText=""; $("heard").textContent="";
-    rec=new SR(); rec.lang="ur-PK"; rec.continuous=true; rec.interimResults=true;
-    rec.onresult=e=>{
-      let interim="";
-      for(let i=e.resultIndex;i<e.results.length;i++){
-        if(e.results[i].isFinal) finalText+=e.results[i][0].transcript+" ";
-        else interim+=e.results[i][0].transcript;
+  var EN_ONES = {zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,
+    ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19};
+  var EN_TENS = {twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
+  /* English numbers as Urdu speech often writes them: تھرٹی = thirty */
+  var UR_EN_ONES = {"ون":1,"ٹو":2,"تھری":3,"فور":4,"فائیو":5,"سکس":6,"سیون":7,"ایٹ":8,"نائن":9,"ٹین":10,
+    "الیون":11,"ٹویل":12,"تھرٹین":13,"فورٹین":14,"ففٹین":15,"سکسٹین":16,"سیونٹین":17,"ایٹین":18,"نائنٹین":19};
+  var UR_EN_TENS = {"ٹوئنٹی":20,"تھرٹی":30,"فورٹی":40,"ففٹی":50,"سکسٹی":60,"سیونٹی":70,"ایٹی":80,"نائنٹی":90};
+  /* spoken letter names (Urdu) -> latin letter */
+  var URDU_LETTERS = {
+    "اے":"A","بی":"B","سی":"C","ڈی":"D","ای":"E","ایف":"F","جی":"G","ایچ":"H","آئی":"I","جے":"J",
+    "کے":"K","ایل":"L","ایم":"M","این":"N","او":"O","پی":"P","کیو":"Q","آر":"R","ایس":"S","ٹی":"T",
+    "یو":"U","وی":"V","ڈبلیو":"W","ایکس":"X","وائی":"Y","زیڈ":"Z"
+  };
+  /* colours: spoken phrase -> printed name (longest first when matching) */
+  var COLOURS = [
+    ["بلیک پاؤڈر کوٹنگ","BLACK POWDER COATING"],["بلیک پاؤڈر","BLACK POWDER COATING"],
+    ["black powder coating","BLACK POWDER COATING"],["black powder","BLACK POWDER COATING"],
+    ["بلیک میٹ","BLACK MATT"],["کالا میٹ","BLACK MATT"],["black matt","BLACK MATT"],["black matte","BLACK MATT"],
+    ["سینڈ گرے","SAND GREY"],["sand grey","SAND GREY"],["sand gray","SAND GREY"],
+    ["گرے اینوڈائز","GREY ANODIZE"],["grey anodize","GREY ANODIZE"],["gray anodize","GREY ANODIZE"],
+    ["چیمپئن","CHAMPAGNE"],["چیمپین","CHAMPAGNE"],["شیمپین","CHAMPAGNE"],["چمپین","CHAMPAGNE"],
+    ["champagne","CHAMPAGNE"],["champion","CHAMPAGNE"],
+    ["چاکلیٹ","CHOCOLATE"],["chocolate","CHOCOLATE"],
+    ["سہارا","SAHARA"],["sahara","SAHARA"],
+    ["برونز","BRONZE"],["bronze","BRONZE"],
+    ["براؤن","BROWN"],["brown","BROWN"],
+    ["سلور","SILVER"],["silver","SILVER"],
+    ["سفید","WHITE"],["white","WHITE"],
+    ["گولڈن","GOLDEN"],["سنہری","GOLDEN"],["golden","GOLDEN"],["gold","GOLDEN"],
+    ["ووڈ","WOOD"],["لکڑی","WOOD"],["wood","WOOD"],
+    ["گرے","GREY"],["grey","GREY"],["gray","GREY"],
+    ["کالا","BLACK"],["بلیک","BLACK"],["black","BLACK"],
+    ["ڈل","DULL"],["dull","DULL"],
+    ["میٹ","MATT"],["matt","MATT"],["matte","MATT"]
+  ];
+
+  function toAsciiDigits(s){
+    return s.replace(/[۰-۹]/g,function(c){return String(c.charCodeAt(0)-0x06F0);})
+            .replace(/[٠-٩]/g,function(c){return String(c.charCodeAt(0)-0x0660);});
+  }
+
+  /* Turn spoken/typed text into a normalized string the parser can read. */
+  function normalize(raw){
+    var s = toAsciiDigits(String(raw||"")).toLowerCase();
+    s = s.replace(/[،۔؟!؛:()"'«»“”‘’|/\\]/g," ");
+    /* typed shorthand: 18x500 / 18×500 / 18+500 = 18 ft, 500 pcs */
+    s = s.replace(/(\d)\s*[x×*+]\s*(\d)/g,"$1 $2");
+    var tokens = s.split(/\s+/).filter(Boolean);
+    var out = [];
+    var pendingAddMax = 0; /* after سو: پانچ سو پچاس = 550 */
+    for (var i=0;i<tokens.length;i++){
+      var t = tokens[i];
+      /* ساڑھے بارہ = 12.5 */
+      if (t === "ساڑھے" && i+1 < tokens.length && URDU_NUMBERS[tokens[i+1]] !== undefined){
+        out.push(String(URDU_NUMBERS[tokens[i+1]] + 0.5)); i++; continue;
       }
-      $("heard").textContent=(finalText+interim).trim();
+      /* بارہ اعشاریہ پانچ = 12.5 */
+      if (t === "اعشاریہ" && out.length && i+1 < tokens.length){
+        var frac = URDU_NUMBERS[tokens[i+1]];
+        if (frac === undefined && /^\d+$/.test(tokens[i+1])) frac = parseInt(tokens[i+1],10);
+        if (frac !== undefined && /^\d+$/.test(out[out.length-1])){
+          out[out.length-1] = out[out.length-1] + "." + frac; i++; continue;
+        }
+      }
+      if (pendingAddMax){
+        var pv = URDU_NUMBERS[t];
+        if (pv === undefined && /^\d+$/.test(t)) pv = parseInt(t,10);
+        if (pv === undefined) pv = (EN_TENS[t] !== undefined ? EN_TENS[t] : EN_ONES[t]);
+        if (pv === undefined) pv = (UR_EN_TENS[t] !== undefined ? UR_EN_TENS[t] : UR_EN_ONES[t]);
+        if (pv !== undefined && pv < pendingAddMax && out.length){
+          out[out.length-1] = String(parseInt(out[out.length-1],10) + pv);
+          pendingAddMax = 0; continue;
+        }
+        pendingAddMax = 0;
+      }
+      /* پانچ سو = 500, دو سو = 200 (سو alone after فٹ/کی stays 100) */
+      if (t === "سو" && out.length && /^\d+$/.test(out[out.length-1]) && parseInt(out[out.length-1],10) < 100){
+        out[out.length-1] = String(parseInt(out[out.length-1],10) * 100);
+        pendingAddMax = 100; continue;
+      }
+      /* پانچ ہزار = 5000 */
+      if (t === "ہزار"){
+        if (out.length && /^\d+$/.test(out[out.length-1]) && parseInt(out[out.length-1],10) < 1000){
+          out[out.length-1] = String(parseInt(out[out.length-1],10) * 1000);
+        } else out.push("1000");
+        continue;
+      }
+      if (URDU_NUMBERS[t] !== undefined){ out.push(String(URDU_NUMBERS[t])); continue; }
+      /* English compound numbers: twenty three = 23 */
+      if (EN_TENS[t] !== undefined){
+        var v = EN_TENS[t];
+        if (i+1 < tokens.length && EN_ONES[tokens[i+1]] !== undefined && EN_ONES[tokens[i+1]] < 10){
+          v += EN_ONES[tokens[i+1]]; i++;
+        }
+        out.push(String(v)); continue;
+      }
+      if (EN_ONES[t] !== undefined){ out.push(String(EN_ONES[t])); continue; }
+      if (UR_EN_TENS[t] !== undefined){
+        var uv = UR_EN_TENS[t];
+        if (i+1 < tokens.length && UR_EN_ONES[tokens[i+1]] !== undefined && UR_EN_ONES[tokens[i+1]] < 10){
+          uv += UR_EN_ONES[tokens[i+1]]; i++;
+        }
+        out.push(String(uv)); continue;
+      }
+      if (UR_EN_ONES[t] !== undefined){ out.push(String(UR_EN_ONES[t])); continue; }
+      if (t === "hundred" && out.length && /^\d+$/.test(out[out.length-1])){
+        out[out.length-1] = String(parseInt(out[out.length-1],10) * 100);
+        pendingAddMax = 100; continue;
+      }
+      /* کے is usually the postposition in "فٹ کے دس پیس", not the letter K.
+         It is K only when another spoken letter follows, e.g. کے ٹی = KT. */
+      if (t === "کے"){
+        var nxt = tokens[i+1];
+        if (nxt && (URDU_LETTERS[nxt] || /^[a-z]$/.test(nxt))) out.push("K");
+        continue;
+      }
+      if (URDU_LETTERS[t]){ out.push(URDU_LETTERS[t]); continue; }
+      out.push(t);
+    }
+    s = out.join(" ").toUpperCase();
+    /* join spoken section codes: "D C 30 B" -> "DC30B", "M 23" -> "M23", "DC 30B" -> "DC30B".
+       Suffix letter first, but only on a code number (letters before it), so a
+       quantity before the next section is never glued to it ("500 M 23" and
+       "200 M-23" stay apart); then letter+number, then a leading single letter
+       ("D C30B", "A A23"). Never glue unit words ("18 FT 10 PCS" stays as is). */
+    s = s.replace(/([A-Z]\s+|[A-Z])(\d+)\s+([A-Z])(?![\w-])/g,"$1$2$3");
+    s = s.replace(/\b([A-Z])\s+(?=\d)/g,"$1");
+    s = s.replace(/\b([A-Z])\s+(?=[A-Z])/g,"$1");
+    s = s.replace(/\b(?!(?:FT|FEET|FOOT|PCS|PC|PIECE|PIECES)\b)([A-Z]{1,3})\s+(\d)/g,"$1$2");
+    return s;
+  }
+
+  function canonicalCode(code){
+    code = code.toUpperCase();
+    if (code.indexOf("-") !== -1) return code;
+    var m = code.match(/^([A-Z]+)(\d+)([A-Z]?)$/);
+    if (!m) return code;
+    /* AA23 / AA28 stay as written; DC30B -> DC-30B, M23 -> M-23 */
+    if (m[1] === "AA") return code;
+    return m[1] + "-" + m[2] + m[3];
+  }
+
+  function findColour(segmentLower){
+    var ral = segmentLower.match(/ral\s*(\d{4})/);
+    if (ral) return "RAL " + ral[1];
+    for (var i=0;i<COLOURS.length;i++){
+      if (segmentLower.indexOf(COLOURS[i][0]) !== -1) return COLOURS[i][1];
+    }
+    return "";
+  }
+
+  /* Parse normalized text into order lines. */
+  function parseOrder(raw){
+    var s = normalize(raw);
+    var codeRe = /\b(?:[A-Z]{1,3}-[A-Z]{1,2}\d{1,3}[A-Z]?|[A-Z]{1,3}-?\d{1,3}[A-Z]?)\b/g;
+    var matches = [], m;
+    while ((m = codeRe.exec(s)) !== null){
+      if (/^(RAL|FT|FEET|FOOT|PCS|PC|PIECE)/.test(m[0])) continue;
+      matches.push({code:m[0], index:m.index, end:m.index + m[0].length});
+    }
+    if (!matches.length) return [];
+
+    var prefaceColour = findColour(s.slice(0, matches[0].index).toLowerCase());
+    var lines = [];
+    for (var i=0;i<matches.length;i++){
+      var segEnd = (i+1 < matches.length) ? matches[i+1].index : s.length;
+      var seg = s.slice(matches[i].end, segEnd);
+      var segLower = seg.toLowerCase();
+
+      var size = "", qty = "";
+      var sizeM = seg.match(/(\d+(?:\.\d+)?)\s*(?:فٹ|فیٹ|FT|FEET|FOOT)/);
+      if (sizeM) size = sizeM[1];
+      var qtyM = seg.match(/(\d+(?:\.\d+)?)\s*(?:پیسز|پیس|PCS|PIECES|PIECE|PC|عدد)/);
+      if (qtyM) qty = qtyM[1];
+      if (!size || !qty){
+        var rest = seg.replace(/RAL\s*\d{4}/g," ");
+        var nums = rest.match(/\d+(?:\.\d+)?/g) || [];
+        if (!size && nums.length) size = nums.shift();
+        else if (size){
+          var ix = nums.findIndex(function(n){ return parseFloat(n) === parseFloat(size); });
+          if (ix !== -1) nums.splice(ix,1);
+        }
+        if (!qty && nums.length) qty = nums.shift();
+      }
+      lines.push({
+        section: canonicalCode(matches[i].code),
+        size: size ? String(parseFloat(size)) : "",
+        qty: qty ? String(Math.round(parseFloat(qty))) : "",
+        colour: findColour(segLower)
+      });
+    }
+    /* one colour spoken for the whole order applies to lines without one */
+    var spoken = lines.map(function(l){return l.colour;}).filter(Boolean);
+    var fallback = prefaceColour || (spoken.length ? spoken[spoken.length-1] : "");
+    lines.forEach(function(l){ if (!l.colour && fallback) l.colour = fallback; });
+    return lines;
+  }
+
+  /* ---------------- UI state ---------------- */
+  var linesEl = document.getElementById("lines");
+  var grandEl = document.getElementById("grandTotal");
+  var waBtn = document.getElementById("waBtn");
+  var nameEl = document.getElementById("custName");
+  var statusEl = document.getElementById("status");
+  var lines = [];
+
+  function fmt(n){
+    if (!isFinite(n)) return "0";
+    var r = Math.round(n * 100) / 100;
+    return r.toLocaleString("en-US",{maximumFractionDigits:2});
+  }
+  function lineFeet(l){
+    var s = parseFloat(l.size), q = parseFloat(l.qty);
+    return (isFinite(s) && isFinite(q)) ? s * q : 0;
+  }
+  function validLines(){
+    return lines.filter(function(l){
+      return l.section.trim() && parseFloat(l.size) > 0 && parseFloat(l.qty) > 0;
+    });
+  }
+
+  /* short colour codes in the small column; full name goes on WhatsApp */
+  var COLOUR_SHORT = {"CHAMPAGNE":"CHA","BLACK MATT":"BM","BLACK POWDER COATING":"BPC"};
+  var COLOUR_FULL = {"CHA":"CHAMPAGNE","BM":"BLACK MATT","BPC":"BLACK POWDER COATING"};
+  function colourDisplay(c){ return COLOUR_SHORT[c] || c || ""; }
+  function colourStore(v){
+    var up = v.trim().toUpperCase();
+    return COLOUR_FULL[up] || up;
+  }
+
+  function render(){
+    linesEl.innerHTML = "";
+    if (!lines.length){
+      var empty = document.createElement("div");
+      empty.className = "empty";
+      empty.textContent = "ابھی کوئی لائن نہیں — اوپر مائیک دبا کر بولیں، یا لکھ کر آرڈر بنائیں۔";
+      linesEl.appendChild(empty);
+    } else {
+      var head = document.createElement("div");
+      head.className = "table-head";
+      head.setAttribute("aria-hidden","true");
+      ["#","سیکشن","سائز","پیس","رنگ","RFT",""].forEach(function(t){
+        var cell = document.createElement("span");
+        if (t === "RFT") cell.className = "th-rft";
+        cell.textContent = t;
+        head.appendChild(cell);
+      });
+      linesEl.appendChild(head);
+    }
+    lines.forEach(function(l, idx){
+      var row = document.createElement("div");
+      row.className = "line";
+
+      var no = document.createElement("span"); no.className = "line-no"; no.textContent = String(idx+1);
+      row.appendChild(no);
+
+      row.appendChild(makeField("سیکشن", l.section, "section-input", "text",
+        function(v){ l.section = v.toUpperCase(); refreshTotals(); }));
+      row.appendChild(makeField("سائز فٹ", l.size, "", "decimal",
+        function(v){ l.size = v; refreshTotals(); }));
+      row.appendChild(makeField("پیس", l.qty, "", "numeric",
+        function(v){ l.qty = v; refreshTotals(); }));
+      var colourInput = makeField("رنگ", colourDisplay(l.colour), "colour-input", "text",
+        function(v){ l.colour = colourStore(v); refreshTotals(); });
+      colourInput.setAttribute("list","colourList");
+      colourInput.title = l.colour || "";
+      row.appendChild(colourInput);
+
+      var tot = document.createElement("span"); tot.className = "line-total";
+      tot.textContent = fmt(lineFeet(l));
+      row.appendChild(tot);
+
+      var rm = document.createElement("button");
+      rm.type = "button"; rm.className = "remove-btn"; rm.textContent = "✕";
+      rm.setAttribute("aria-label","یہ لائن حذف کریں");
+      rm.addEventListener("click", function(){ lines.splice(idx,1); render(); });
+      row.appendChild(rm);
+
+      linesEl.appendChild(row);
+    });
+    refreshTotals();
+  }
+
+  function makeField(label, value, cls, inputMode, onInput){
+    var input = document.createElement("input");
+    input.type = "text";
+    if (cls) input.className = cls;
+    input.value = value || "";
+    input.setAttribute("inputmode", inputMode);
+    input.setAttribute("aria-label", label);
+    input.addEventListener("input", function(){ onInput(input.value); });
+    return input;
+  }
+
+  function orderText(){
+    var valid = validLines();
+    var parts = ["السلام علیکم!", "نیا آرڈر — JAVAID ALUMINUM KARACHI"];
+    var name = nameEl.value.trim();
+    if (name) parts.push("نام: " + name);
+    parts.push("");
+    var total = 0;
+    valid.forEach(function(l, i){
+      var feet = lineFeet(l); total += feet;
+      var row = (i+1) + ". " + l.section.trim().toUpperCase() + " — " +
+        fmt(parseFloat(l.size)) + " ft × " + fmt(parseFloat(l.qty)) + " pcs = " + fmt(feet) + " ft";
+      if (l.colour.trim()) row += " — " + l.colour.trim().toUpperCase();
+      parts.push(row);
+    });
+    parts.push("");
+    parts.push("کل: " + fmt(total) + " RFT");
+    parts.push("براہ کرم تصدیق کر دیں۔ شکریہ");
+    return parts.join("\n");
+  }
+
+  function refreshTotals(){
+    var total = 0;
+    lines.forEach(function(l){ total += lineFeet(l); });
+    grandEl.textContent = fmt(total) + " RFT";
+    document.getElementById("grandCount").textContent =
+      lines.length ? "(" + lines.length + " آئٹم)" : "";
+    /* update per-line totals without rebuilding inputs (keeps focus while typing) */
+    var cards = linesEl.querySelectorAll(".line");
+    cards.forEach(function(card, idx){
+      var tot = card.querySelector(".line-total");
+      if (tot && lines[idx]) tot.textContent = fmt(lineFeet(lines[idx]));
+    });
+    if (validLines().length){
+      waBtn.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(orderText());
+      waBtn.classList.remove("disabled");
+      waBtn.removeAttribute("aria-disabled");
+    } else {
+      waBtn.href = "#";
+      waBtn.classList.add("disabled");
+      waBtn.setAttribute("aria-disabled","true");
+    }
+  }
+
+  function setStatus(msg, isError){
+    statusEl.textContent = msg || "";
+    statusEl.className = "status" + (isError ? " error" : "");
+  }
+
+  function addParsed(raw, sourceLabel){
+    var parsed = parseOrder(raw);
+    if (!parsed.length){
+      setStatus("آرڈر سمجھ نہیں آیا۔ سیکشن کا نام صاف بولیں، جیسے مثال میں ہے — یا نیچے لکھ کر بنائیں۔", true);
+      return false;
+    }
+    lines = lines.concat(parsed);
+    render();
+    setStatus(sourceLabel + " — " + parsed.length + " لائن بن گئی۔ نیچے دیکھ کر ٹھیک کر لیں۔");
+    document.getElementById("checkTitle").scrollIntoView({behavior:"smooth", block:"start"});
+    return true;
+  }
+
+  /* ---------------- manual + example ---------------- */
+  document.getElementById("manualParseBtn").addEventListener("click", function(){
+    var text = document.getElementById("manualText").value.trim();
+    if (!text){ setStatus("پہلے خانے میں آرڈر لکھیں۔", true); return; }
+    addParsed(text, "لکھا ہوا آرڈر");
+  });
+  document.getElementById("exampleBtn").addEventListener("click", function(){
+    addParsed("DC-30B اٹھارہ فٹ پانچ سو پیس، DC-26B اٹھارہ فٹ دو سو پیس، M-23 اٹھارہ فٹ سو پیس، M-28 اٹھارہ فٹ سو پیس، M-24 اٹھارہ فٹ سو پیس، D-45 اٹھارہ فٹ پچاس پیس، D-41 اٹھارہ فٹ پچاس پیس، چیمپئن", "مثال کا آرڈر");
+  });
+  document.getElementById("addLineBtn").addEventListener("click", function(){
+    lines.push({section:"", size:"", qty:"", colour:""});
+    render();
+    var inputs = linesEl.querySelectorAll(".line:last-child input");
+    if (inputs.length) inputs[0].focus();
+  });
+  document.getElementById("clearBtn").addEventListener("click", function(){
+    lines = [];
+    document.getElementById("finalText").textContent = "";
+    document.getElementById("interimText").textContent = "";
+    document.getElementById("transcriptBox").classList.remove("show");
+    render();
+    setStatus("سب صاف ہو گیا۔ نیا آرڈر بولیں یا لکھیں۔");
+  });
+  nameEl.addEventListener("input", refreshTotals);
+
+  document.getElementById("copyBtn").addEventListener("click", function(){
+    var btn = this;
+    if (!validLines().length){ setStatus("پہلے آرڈر کی لائن بنائیں، پھر کاپی کریں۔", true); return; }
+    var text = orderText();
+    function done(){ btn.textContent = "کاپی ہو گیا ✓"; setTimeout(function(){ btn.textContent = "آرڈر کاپی کریں"; }, 2200); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); });
+    } else { fallbackCopy(text); done(); }
+  });
+  function fallbackCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch(e){}
+    document.body.removeChild(ta);
+  }
+
+  /* ---------------- speech recognition ---------------- */
+  var micBtn = document.getElementById("micBtn");
+  var micLabel = document.getElementById("micLabel");
+  var stopBtn = document.getElementById("stopBtn");
+  var transcriptBox = document.getElementById("transcriptBox");
+  var finalEl = document.getElementById("finalText");
+  var interimEl = document.getElementById("interimText");
+
+  var Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var recognition = null;
+  var listening = false;      /* user wants the mic on */
+  var finalTranscript = "";
+  var restartTimer = null;
+
+  function startRecognition(){
+    if (!Recognition){
+      setStatus("اس براؤزر میں آواز نہیں چلتی۔ Chrome میں کھولیں، یا نیچے لکھ کر آرڈر بنائیں۔", true);
+      return;
+    }
+    finalTranscript = "";
+    finalEl.textContent = "";
+    interimEl.textContent = "";
+    transcriptBox.classList.add("show");
+    listening = true;
+    document.body.classList.add("listening");
+    micBtn.classList.add("listening");
+    micLabel.textContent = "سن رہا ہوں…";
+    micBtn.setAttribute("aria-label","مائیک چل رہا ہے");
+    setStatus("بولتے جائیں — ختم ہو تو لال بٹن «بس — آرڈر بنائیں» دبائیں۔");
+    launch();
+  }
+
+  function launch(){
+    recognition = new Recognition();
+    recognition.lang = "ur-PK";
+    recognition.continuous = true;
+    recognition.interimResults = true;
+    recognition.onresult = function(event){
+      var interim = "";
+      for (var i = event.resultIndex; i < event.results.length; i++){
+        var res = event.results[i];
+        if (res.isFinal){
+          finalTranscript += res[0].transcript + " ";
+        } else {
+          interim += res[0].transcript;
+        }
+      }
+      finalEl.textContent = finalTranscript;
+      interimEl.textContent = interim;
     };
-    rec.onerror=e=>{ if(e.error==="not-allowed") $("status").textContent="مائیک کی اجازت دیں، پھر دوبارہ دبائیں"; };
-    rec.onend=()=>{
-      if(listening){ try{rec.start();return;}catch(_){} }
-      listening=false; $("mic").classList.remove("listening");
-      $("mic").textContent="🎤 بول کر آرڈر دیں";
-      if(finalText.trim()) addText(finalText);
+    recognition.onerror = function(event){
+      if (event.error === "not-allowed" || event.error === "service-not-allowed"){
+        listening = false;
+        stopUi();
+        setStatus("مائیک کی اجازت نہیں ملی۔ براؤزر میں مائیک کی اجازت دیں، یا نیچے لکھ کر آرڈر بنائیں۔", true);
+      } else if (event.error === "audio-capture"){
+        listening = false;
+        stopUi();
+        setStatus("مائیک نہیں ملا۔ نیچے لکھ کر آرڈر بنائیں۔", true);
+      }
+      /* no-speech / network / aborted: onend will restart while listening */
     };
-    listening=true; $("mic").classList.add("listening");
-    $("mic").textContent="🔴 بس — آرڈر بنائیں";
-    $("status").textContent="مائیک چل رہا ہے، بولیں…";
-    rec.start();
-  };
+    recognition.onend = function(){
+      if (listening){
+        /* keep listening through pauses until the red stop button */
+        restartTimer = setTimeout(function(){ if (listening) launch(); }, 250);
+      }
+    };
+    try { recognition.start(); } catch(e){
+      if (listening) restartTimer = setTimeout(function(){ if (listening) launch(); }, 400);
+    }
+  }
+
+  function stopUi(){
+    document.body.classList.remove("listening");
+    micBtn.classList.remove("listening");
+    micLabel.textContent = "بولیں";
+    micBtn.setAttribute("aria-label","مائیک شروع کریں");
+  }
+
+  function stopRecognition(){
+    listening = false;
+    if (restartTimer) clearTimeout(restartTimer);
+    if (recognition){ try { recognition.stop(); } catch(e){} }
+    stopUi();
+    var heard = (finalTranscript + " " + interimEl.textContent).trim();
+    interimEl.textContent = "";
+    if (!heard){
+      setStatus("کچھ سنا نہیں گیا۔ دوبارہ مائیک دبا کر صاف بولیں، یا نیچے لکھ کر بنائیں۔", true);
+      return;
+    }
+    finalEl.textContent = heard;
+    addParsed(heard, "آواز سے آرڈر");
+  }
+
+  micBtn.addEventListener("click", function(){
+    if (listening){ stopRecognition(); } else { startRecognition(); }
+  });
+  stopBtn.addEventListener("click", stopRecognition);
+
   render();
-}
+})();
 </script>
 </body>
 </html>
